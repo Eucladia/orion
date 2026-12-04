@@ -10,7 +10,7 @@ struct String8 {
   usize count;
 };
 
-#define STRING8_LIT(string) ((String8){ .ptr = (u8 *)(string), .count = sizeof(string) - 1 })
+#define STRING8_LIT(string) ((String8){ .ptr = (u8 *)(string), .count = sizeof(string "") - 1 })
 
 // Copies the underlying bytes in a string, additionally null terminating it
 INTERNAL String8 string8_copy(Arena *arena, String8 string);
