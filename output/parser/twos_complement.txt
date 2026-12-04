@@ -1,5 +1,0 @@
-MVI A, 101
-CMA
-INR A
-STA 80
-HLT

@@ -1,0 +1,23 @@
+BasedOnStyle: WebKit
+IndentWidth: 2
+ColumnLimit: 100
+MaxEmptyLinesToKeep: 1
+BreakBeforeBraces: Attach
+PointerAlignment: Right
+
+SpaceAfterCStyleCast: false
+SpaceBeforeCpp11BracedList: false
+
+AlignConsecutiveAssignments: true
+AllowShortFunctionsOnASingleLine: Empty
+AlignConsecutiveMacros: true
+# NOTE: This controls alignment for way too many things
+# AlignConsecutiveDeclarations: true
+AlignEscapedNewlines: Left
+
+IndentPPDirectives: BeforeHash
+
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+
+SortIncludes: false

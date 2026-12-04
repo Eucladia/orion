@@ -1,4 +1,0 @@
-MVI A, 133
-CMA
-STA 80
-HLT

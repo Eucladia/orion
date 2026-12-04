@@ -1,7 +1,0 @@
-[workspace]
-resolver = "2"
-members = ["crates/*", "xtask"]
-
-[profile]
-release = { lto = true, codegen-units = 1, incremental = false }
-bench = { codegen-units = 1, debug = true }
