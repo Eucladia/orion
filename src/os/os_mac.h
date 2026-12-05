@@ -12,7 +12,7 @@
 
 typedef struct MacOS_State MacOS_State;
 struct MacOS_State {
-  SystemInfo system_info;
+  OS_SystemInfo system_info;
 };
 
 GLOBAL MacOS_State MACOS_STATE = { 0 };

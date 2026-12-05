@@ -25,7 +25,7 @@ INTERNAL void os_release_memory(void *pointer, usize size) {
   munmap(pointer, size);
 }
 
-INTERNAL SystemInfo *os_system_info(void) {
+INTERNAL OS_SystemInfo *os_system_info(void) {
   return &MACOS_STATE.system_info;
 }
 
@@ -35,25 +35,25 @@ INTERNAL void os_exit(i32 exit_code) {
 
 // ----- File IO
 
-INTERNAL b32 os_file_handle_is_valid(Handle handle) {
+INTERNAL b32 os_file_handle_is_valid(OS_Handle handle) {
   // NOTE: The handle with value 0 is valid on posix, and it represents stdin, so a valid
   // internal handle is shifted up 1. This works fine since file descriptors can't
   // exceed INT32_MAX.
   return handle.v != 0;
 }
 
-INTERNAL File os_file_open(String8 path, FileFlags flags) {
+INTERNAL OS_File os_file_open(String8 path, OS_FileFlags flags) {
   int final_flags = 0;
 
-  if (BITSET_HAS_FLAG(flags, FileFlags_Read | FileFlags_Write)) {
+  if (BITSET_HAS_FLAG(flags, OS_FileFlags_Read | OS_FileFlags_Write)) {
     final_flags = BITSET_ADD_FLAG(final_flags, O_RDWR);
-  } else if (BITSET_HAS_FLAG(flags, FileFlags_Read)) {
+  } else if (BITSET_HAS_FLAG(flags, OS_FileFlags_Read)) {
     final_flags = BITSET_ADD_FLAG(final_flags, O_RDONLY);
-  } else if (BITSET_HAS_FLAG(flags, FileFlags_Write)) {
+  } else if (BITSET_HAS_FLAG(flags, OS_FileFlags_Write)) {
     final_flags = BITSET_ADD_FLAG(final_flags, O_WRONLY);
-  } else if (BITSET_HAS_FLAG(flags, FileFlags_Execute)) {
+  } else if (BITSET_HAS_FLAG(flags, OS_FileFlags_Execute)) {
     final_flags = BITSET_ADD_FLAG(final_flags, O_EXEC);
-  } else if (BITSET_HAS_FLAG(flags, FileFlags_Search)) {
+  } else if (BITSET_HAS_FLAG(flags, OS_FileFlags_Search)) {
     final_flags = BITSET_ADD_FLAG(final_flags, O_SEARCH);
   }
 
@@ -65,7 +65,7 @@ INTERNAL File os_file_open(String8 path, FileFlags flags) {
 
   SCRATCH_END(scratch);
 
-  File file = { 0 };
+  OS_File file = { 0 };
 
   if (fd != -1) {
     file.v = MACOS_HANDLE_PACK(fd);
@@ -74,14 +74,14 @@ INTERNAL File os_file_open(String8 path, FileFlags flags) {
   return file;
 }
 
-INTERNAL void os_file_close(File handle) {
+INTERNAL void os_file_close(OS_File handle) {
   if (os_file_handle_is_valid(handle)) {
     close(MACOS_HANDLE_UNPACK(handle.v));
   }
 }
 
-INTERNAL FileProperties os_file_properties(File handle) {
-  FileProperties props = { 0 };
+INTERNAL OS_FileProperties os_file_properties(OS_File handle) {
+  OS_FileProperties props = { 0 };
 
   if (os_file_handle_is_valid(handle)) {
     struct stat data = { 0 };
@@ -97,15 +97,15 @@ INTERNAL FileProperties os_file_properties(File handle) {
 }
 
 INTERNAL String8 os_file_read_from_path(Arena *arena, String8 path) {
-  File handle  = os_file_open(path, FileFlags_Read);
-  String8 data = os_file_read(arena, handle);
+  OS_File handle = os_file_open(path, OS_FileFlags_Read);
+  String8 data   = os_file_read(arena, handle);
 
   os_file_close(handle);
 
   return data;
 }
 
-INTERNAL String8 os_file_read(Arena *arena, File handle) {
+INTERNAL String8 os_file_read(Arena *arena, OS_File handle) {
   usize file_size = os_file_properties(handle).byte_count;
   String8 string  = { 0 };
 
@@ -121,7 +121,7 @@ INTERNAL String8 os_file_read(Arena *arena, File handle) {
   return string;
 }
 
-INTERNAL usize os_file_read_range64(File handle, RangeUsize range, void *dest) {
+INTERNAL usize os_file_read_range64(OS_File handle, RangeUsize range, void *dest) {
   usize bytes_read = 0;
 
   if (os_file_handle_is_valid(handle)) {

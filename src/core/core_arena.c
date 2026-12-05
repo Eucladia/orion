@@ -1,5 +1,5 @@
 INTERNAL Arena *arena_create(ArenaParams *params) {
-  SystemInfo *sys_info         = os_system_info();
+  OS_SystemInfo *sys_info      = os_system_info();
   usize allocation_granularity = sys_info->allocation_granularity;
   usize page_size              = sys_info->page_size;
 

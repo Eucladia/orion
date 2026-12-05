@@ -1,28 +1,28 @@
 #ifndef OS_BASE_H
 #define OS_BASE_H
 
-typedef struct SystemInfo SystemInfo;
-struct SystemInfo {
+typedef struct OS_SystemInfo OS_SystemInfo;
+struct OS_SystemInfo {
   usize allocation_granularity;
   usize page_size;
 };
 
-typedef struct Handle Handle, File;
-struct Handle {
+typedef struct OS_Handle OS_Handle, OS_File;
+struct OS_Handle {
   usize v;
 };
 
-typedef struct FileProperties FileProperties;
-struct FileProperties {
+typedef struct OS_FileProperties OS_FileProperties;
+struct OS_FileProperties {
   usize byte_count;
 };
 
-typedef u32 FileFlags;
+typedef u32 OS_FileFlags;
 enum {
-  FileFlags_Read    = 1 << 0,
-  FileFlags_Write   = 1 << 1,
-  FileFlags_Execute = 1 << 2,
-  FileFlags_Search  = 1 << 3,
+  OS_FileFlags_Read    = 1 << 0,
+  OS_FileFlags_Write   = 1 << 1,
+  OS_FileFlags_Execute = 1 << 2,
+  OS_FileFlags_Search  = 1 << 3,
 };
 
 // ----- Memory Allocation
@@ -34,19 +34,19 @@ INTERNAL void os_release_memory(void *pointer, usize size);
 
 // ----- System
 
-INTERNAL SystemInfo *os_system_info(void);
+INTERNAL OS_SystemInfo *os_system_info(void);
 INTERNAL void os_exit(i32 exit_code);
 
 // ----- File IO
 
-INTERNAL b32 os_file_handle_is_valid(Handle handle);
+INTERNAL b32 os_file_handle_is_valid(OS_Handle handle);
 
-INTERNAL File os_file_open(String8 path, FileFlags flags);
-INTERNAL void os_file_close(File handle);
-INTERNAL FileProperties os_file_properties(File handle);
+INTERNAL OS_File os_file_open(String8 path, OS_FileFlags flags);
+INTERNAL void os_file_close(OS_File handle);
+INTERNAL OS_FileProperties os_file_properties(OS_File handle);
 
 INTERNAL String8 os_file_read_from_path(Arena *arena, String8 path);
-INTERNAL String8 os_file_read(Arena *arena, File handle);
-INTERNAL usize os_file_read_range64(File handle, RangeUsize range, void *dest);
+INTERNAL String8 os_file_read(Arena *arena, OS_File handle);
+INTERNAL usize os_file_read_range64(OS_File handle, RangeUsize range, void *dest);
 
 #endif
