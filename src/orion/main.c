@@ -1,6 +1,7 @@
 // ----- Headers
 #include "core/core_include.h"
 #include "os/os_include.h"
+#include "orion/i8085_lexer.h"
 // -----  Definitions
 #include "core/core_include.c"
 #include "os/os_include.c"

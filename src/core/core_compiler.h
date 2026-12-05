@@ -2,6 +2,7 @@
 #define CORE_COMPILER
 
 // ----- Common compiler stuff
+
 #if COMPILER_MSVC
   #define TRAP() __debugbreak()
 #elif COMPILER_CLANG || COMPILER_GCC
