@@ -1,3 +1,5 @@
+// ----- OS Memory
+
 INTERNAL void *os_reserve_memory(usize size) {
   void *res = mmap(NULL, size, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
 
@@ -66,7 +68,7 @@ INTERNAL File os_file_open(String8 path, FileFlags flags) {
   File file = { 0 };
 
   if (fd != -1) {
-    file.v = HANDLE_PACK(fd);
+    file.v = MACOS_HANDLE_PACK(fd);
   }
 
   return file;
@@ -74,7 +76,7 @@ INTERNAL File os_file_open(String8 path, FileFlags flags) {
 
 INTERNAL void os_file_close(File handle) {
   if (os_file_handle_is_valid(handle)) {
-    close(HANDLE_UNPACK(handle.v));
+    close(MACOS_HANDLE_UNPACK(handle.v));
   }
 }
 
@@ -84,7 +86,7 @@ INTERNAL FileProperties os_file_properties(File handle) {
   if (os_file_handle_is_valid(handle)) {
     struct stat data = { 0 };
 
-    int fstat_res = fstat(HANDLE_UNPACK(handle.v), &data);
+    int fstat_res = fstat(MACOS_HANDLE_UNPACK(handle.v), &data);
 
     if (fstat_res != -1) {
       props.byte_count = data.st_size;
@@ -123,7 +125,7 @@ INTERNAL usize os_file_read_range64(File handle, RangeUsize range, void *dest) {
   usize bytes_read = 0;
 
   if (os_file_handle_is_valid(handle)) {
-    usize fd            = HANDLE_UNPACK(handle.v);
+    usize fd            = MACOS_HANDLE_UNPACK(handle.v);
     usize bytes_to_read = RANGE_COUNT(range);
 
     while (bytes_to_read > 0) {
@@ -153,7 +155,8 @@ INTERNAL usize os_file_read_range64(File handle, RangeUsize range, void *dest) {
   return bytes_read;
 }
 
-// OS specific entry point
+// ----- OS specific entry point
+
 int main(int argc, char **argv) {
   // TODO: EXCEPTION HANDLER
 

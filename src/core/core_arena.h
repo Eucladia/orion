@@ -62,23 +62,17 @@ INTERNAL void temp_end(TempArena temp);
 
 #define PUSH_ARRAY_NO_ZERO_ALIGNED(arena, T, count, align) \
   (T *)arena_push((arena), sizeof(T) * (count), (align), 0)
-
 #define PUSH_ARRAY_NO_ZERO(arena, T, count) \
   (T *)arena_push((arena), sizeof(T) * (count), MAX(ARCH_POINTER_SIZE, ALIGN_OF(T)), 0)
-
 #define PUSH_ARRAY_ALIGNED(arena, T, count, align) \
   (T *)arena_push((arena), sizeof(T) * (count), align, 1)
-
 #define PUSH_ARRAY(arena, T, count) \
   PUSH_ARRAY_ALIGNED((arena), T, count, MAX(ARCH_POINTER_SIZE, ALIGN_OF(T)))
 
 #define PUSH_STRUCT_NO_ZERO_ALIGNED(arena, T, align) \
   PUSH_ARRAY_NO_ZERO_ALIGNED((arena), T, 1, align)
-
-#define PUSH_STRUCT_NO_ZERO(arena, T) PUSH_ARRAY_NO_ZERO((arena), T, 1)
-
+#define PUSH_STRUCT_NO_ZERO(arena, T)        PUSH_ARRAY_NO_ZERO((arena), T, 1)
 #define PUSH_STRUCT_ALIGNED(arena, T, align) PUSH_ARRAY_ALIGNED((arena), T, 1, align)
-
-#define PUSH_STRUCT(arena, T) PUSH_ARRAY((arena), T, 1)
+#define PUSH_STRUCT(arena, T)                PUSH_ARRAY((arena), T, 1)
 
 #endif

@@ -17,7 +17,7 @@ struct MacOS_State {
 
 GLOBAL MacOS_State MACOS_STATE = { 0 };
 
-#define HANDLE_PACK(fd)   ((usize)(fd) + 1)
-#define HANDLE_UNPACK(fd) ((fd) - 1)
+#define MACOS_HANDLE_PACK(fd)   ((usize)(fd) + 1)
+#define MACOS_HANDLE_UNPACK(fd) ((fd) - 1)
 
 #endif

@@ -6,11 +6,13 @@
 #include <string.h>
 
 // ----- Keywords
+
 #define GLOBAL        static
 #define LOCAL_PERSIST static
 #define INTERNAL      static
 
 // ----- Common Aliases
+
 typedef uint8_t u8;
 typedef uint16_t u16;
 typedef uint32_t u32;
@@ -35,6 +37,7 @@ typedef size_t usize;
 typedef ptrdiff_t isize;
 
 // ----- Types
+
 typedef struct RangeUsize RangeUsize;
 struct RangeUsize {
   usize min;
@@ -42,6 +45,7 @@ struct RangeUsize {
 };
 
 // ----- Number shenanigans
+
 #define KIB(n) (((u64)(n)) << 10)
 #define MIB(n) (((u64)(n)) << 20)
 #define GIB(n) (((u64)(n)) << 30)
@@ -190,6 +194,7 @@ struct RangeUsize {
   } while (0)
 
 // Convenience helpers
+
 #define SLL_STACK_PUSH(head, node) SLL_STACK_PUSH_N(head, node, next)
 #define SLL_STACK_POP(head)        SLL_STACK_POP_N(head, next)
 
@@ -205,14 +210,16 @@ struct RangeUsize {
 #define DLL_POP_BACK(head, last)     DLL_POP_BACK_NP(head, last, next, prev)
 #define DLL_REMOVE(head, last, node) DLL_REMOVE_NP(head, last, node, next, prev)
 
-#define RANGE_COUNT(range)    ((range).max - (range).min)
-#define RANGE(kind, from, to) ((CONCAT_TOKENS(Range, kind)){ .min = from, .max = to })
-
 // ----- Convenience Macros
-#define ARRAY_COUNT(array)                    (sizeof(array) / sizeof((array)[0]))
+
+#define RANGE(kind, from, to) ((CONCAT_TOKENS(Range, kind)){ .min = from, .max = to })
+#define RANGE_COUNT(range)    ((range).max - (range).min)
+#define ARRAY_COUNT(array)    (sizeof(array) / sizeof((array)[0]))
+
 #define MEMORY_ZERO(base_ptr, size)           memset((base_ptr), 0, (size))
 #define MEMORY_COPY(dest, src, size)          memmove((dest), (src), (size))
 #define MEMORY_COPY_NO_ALIAS(dest, src, size) memcpy((dest), (src), (size))
+
 #define STATIC_ASSERT(cond, ident, msg) typedef u8 CONCAT_TOKENS(ident, __LINE__)[(cond) ? 1 : -1]
 
 #define BITSET_HAS_FLAG(bitset, flag)     (((bitset) & (flag)) == (flag))
