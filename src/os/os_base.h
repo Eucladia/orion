@@ -27,10 +27,10 @@ enum {
 
 // ----- Memory Allocation
 
-INTERNAL void *os_reserve_memory(usize size);
-INTERNAL b32 os_commit_memory(void *pointer, usize size);
-INTERNAL void os_decommit_memory(void *pointer, usize size);
-INTERNAL void os_release_memory(void *pointer, usize size);
+INTERNAL void *os_memory_reserve(usize size);
+INTERNAL b32 os_memory_commit(void *pointer, usize size);
+INTERNAL void os_memory_decommit(void *pointer, usize size);
+INTERNAL void os_memory_release(void *pointer, usize size);
 
 // ----- System
 

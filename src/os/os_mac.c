@@ -1,6 +1,6 @@
 // ----- OS Memory
 
-INTERNAL void *os_reserve_memory(usize size) {
+INTERNAL void *os_memory_reserve(usize size) {
   void *res = mmap(NULL, size, PROT_NONE, MAP_ANON | MAP_PRIVATE, -1, 0);
 
   if (res == MAP_FAILED) {
@@ -10,18 +10,18 @@ INTERNAL void *os_reserve_memory(usize size) {
   return res;
 }
 
-INTERNAL b32 os_commit_memory(void *pointer, usize size) {
+INTERNAL b32 os_memory_commit(void *pointer, usize size) {
   mprotect(pointer, size, PROT_READ | PROT_WRITE);
 
   return 1;
 }
 
-INTERNAL void os_decommit_memory(void *pointer, usize size) {
+INTERNAL void os_memory_decommit(void *pointer, usize size) {
   madvise(pointer, size, MADV_DONTNEED);
   mprotect(pointer, size, PROT_NONE);
 }
 
-INTERNAL void os_release_memory(void *pointer, usize size) {
+INTERNAL void os_memory_release(void *pointer, usize size) {
   munmap(pointer, size);
 }
 

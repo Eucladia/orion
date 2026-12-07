@@ -25,7 +25,7 @@ INTERNAL void main_thread_entry_point(int argc, char **argv) {
   u32 num   = 5000;
   u64 hash  = HASH64_DATA(&num, sizeof(num));
   u64 lol   = HASH64_DATA_IDENTITY(num);
-  void *mem = os_reserve_memory(4096);
+  void *mem = os_memory_reserve(4096);
   u64 a_    = HASH64_DATA_S(NULL, 0, 0);
 
   List list = { 0 };

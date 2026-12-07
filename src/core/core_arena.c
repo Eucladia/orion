@@ -7,9 +7,9 @@ INTERNAL Arena *arena_create(ArenaParams *params) {
   usize reserve_amount = POW2_ALIGN_UP(params->reserve_amount, allocation_granularity);
   usize commit_amount  = POW2_ALIGN_UP(params->commit_amount, page_size);
 
-  void *base_pointer = os_reserve_memory(reserve_amount);
+  void *base_pointer = os_memory_reserve(reserve_amount);
 
-  os_commit_memory(base_pointer, commit_amount);
+  os_memory_commit(base_pointer, commit_amount);
 
   // Fill out the arena header from the allocation
   Arena *arena          = base_pointer;
@@ -94,7 +94,7 @@ INTERNAL void *arena_push(Arena *arena, usize size, usize align, b32 should_zero
     usize commit_size        = commit_end_clamped - current_arena->committed;
     u8 *commit_pointer       = (u8 *)current_arena + current_arena->committed;
 
-    os_commit_memory(commit_pointer, commit_size);
+    os_memory_commit(commit_pointer, commit_size);
 
     current_arena->committed = commit_end_clamped;
   }
@@ -103,9 +103,9 @@ INTERNAL void *arena_push(Arena *arena, usize size, usize align, b32 should_zero
 
   // Move the position and give out the requested block of memory
   if (current_arena->committed >= data_end_pos) {
-    result = (u8 *)current_arena + data_start_pos;
-
+    result                  = (u8 *)current_arena + data_start_pos;
     current_arena->position = data_end_pos;
+
     MEMORY_ZERO(result, num_bytes_to_zero);
   }
 
@@ -159,7 +159,7 @@ INTERNAL void arena_release(Arena *arena) {
 
   while (curr) {
     Arena *prev = curr->prev;
-    os_release_memory(curr, curr->reserved);
+    os_memory_release(curr, curr->reserved);
     curr = prev;
   }
 
@@ -170,7 +170,7 @@ INTERNAL void arena_release(Arena *arena) {
 
   while (curr) {
     Arena *prev = curr->prev;
-    os_release_memory(curr, curr->reserved);
+    os_memory_release(curr, curr->reserved);
     curr = prev;
   }
 }
