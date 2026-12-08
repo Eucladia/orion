@@ -57,8 +57,8 @@ INTERNAL void temp_end(TempArena temp);
 
 #define ARENA_ALLOC(...)                                                       \
   arena_create(&(ArenaParams){ .reserve_amount = ARENA_DEFAULT_RESERVE_AMOUNT, \
-      .commit_amount                           = ARENA_DEFAULT_COMMIT_AMOUNT,  \
-      __VA_ARGS__ })
+                               .commit_amount  = ARENA_DEFAULT_COMMIT_AMOUNT,  \
+                               __VA_ARGS__ })
 
 #define PUSH_ARRAY_NO_ZERO_ALIGNED(arena, T, count, align) \
   (T *)arena_push((arena), sizeof(T) * (count), (align), 0)

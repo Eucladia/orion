@@ -219,6 +219,7 @@ struct RangeUsize {
 #define MEMORY_ZERO(base_ptr, size)           memset((base_ptr), 0, (size))
 #define MEMORY_COPY(dest, src, size)          memmove((dest), (src), (size))
 #define MEMORY_COPY_NO_ALIAS(dest, src, size) memcpy((dest), (src), (size))
+#define MEMORY_COMPARE(a, b, size)            memcmp((a), (b), (size))
 
 #define STATIC_ASSERT(cond, ident, msg) typedef u8 CONCAT_TOKENS(ident, __LINE__)[(cond) ? 1 : -1]
 
@@ -226,6 +227,9 @@ struct RangeUsize {
 #define BITSET_HAS_ANY_FLAG(bitset, flag) (((bitset) & (flag)) != 0)
 #define BITSET_ADD_FLAG(bitset, flag)     ((bitset) | (flag))
 #define BITSET_REMOVE_FLAG(bitset, flag)  ((bitset) & ~(flag))
+
+#define FOR_EACH_INDEX(T, var, count)         for (T var = 0; var < (count); var++)
+#define FOR_EACH_INDEX_REVERSE(T, var, count) for (T var = (count); var-- > 0;)
 
 #define ASSERT_ALWAYS(x) \
   do {                   \
