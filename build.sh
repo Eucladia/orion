@@ -13,6 +13,7 @@ CC_COMMON="-std=c99 -Isrc/ -Wall -Wpedantic -Wno-initializer-overrides"
 RELEASE_FLAGS="-O2 -DBUILD_DEBUG=0 -gline-tables-only"
 DEBUG_FLAGS="-O0 -DBUILD_DEBUG=1 -g -fsanitize=address,undefined"
 FLAGS=
+PROGRAM_ARGS=()
 
 # ----- Build config
 RUN=false
@@ -23,13 +24,17 @@ RELEASE=false
 WRITE_COMPDB=false
 
 # ----- Collect args
-for arg in "$@"; do
-  case "$arg" in
-    release)   RELEASE=true        ;;
-    run)       RUN=true            ;;
-    gcc|clang) CC="$arg"           ;;
-    compdb)    WRITE_COMPDB=true   ;;
+while [ $# -gt 0 ]; do
+  case "$1" in
+    release)   RELEASE=true                      ;;
+    run)       RUN=true                          ;;
+    gcc|clang) CC="$1"                           ;;
+    compdb)    WRITE_COMPDB=true                 ;;
+    # Pass rest the of the flags to program
+    --)        shift; PROGRAM_ARGS=("$@"); break ;;
   esac
+
+  shift
 done
 
 if $RELEASE; then
@@ -68,5 +73,9 @@ mkdir -p "$BUILD_DIR"
 $CC $CC_COMMON $FLAGS -o "$OUTPUT_PATH" "$SOURCE"
 
 if $RUN; then
-  ./"$BUILD_DIR/$BINARY_NAME"
+  if [ "${#PROGRAM_ARGS[@]}" -gt 0 ]; then
+    ./"$OUTPUT_PATH" "${PROGRAM_ARGS[@]}"
+  else
+    ./"$OUTPUT_PATH"
+  fi
 fi
