@@ -45,7 +45,7 @@ INTERNAL Arena *arena_create(ArenaParams *params);
 INTERNAL void *arena_push(Arena *arena, usize size, usize align, b32 should_zero_memory);
 
 // NOTE: These are u64s because they do logic based on the cumulative offset
-INTERNAL u64 arena_pos(Arena *arena);
+INTERNAL u64 arena_position(Arena *arena);
 
 INTERNAL void arena_pop_to(Arena *arena, u64 pop_to_position);
 INTERNAL void arena_pop(Arena *arena, u64 pop_amount);

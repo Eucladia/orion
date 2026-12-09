@@ -112,7 +112,7 @@ INTERNAL void *arena_push(Arena *arena, usize size, usize align, b32 should_zero
   return result;
 }
 
-INTERNAL u64 arena_pos(Arena *arena) {
+INTERNAL u64 arena_position(Arena *arena) {
   Arena *current_arena = arena->current;
   // Since we're returning the cumulative offset, we should use a u64
   u64 position = current_arena->base_position + (u64)current_arena->position;
@@ -143,7 +143,7 @@ INTERNAL void arena_pop_to(Arena *arena, u64 pop_to_position) {
 }
 
 INTERNAL void arena_pop(Arena *arena, u64 pop_amount) {
-  u64 curr_pos = arena_pos(arena);
+  u64 curr_pos = arena_position(arena);
   u64 new_pos  = pop_amount >= curr_pos ? 0 : curr_pos - pop_amount;
 
   arena_pop_to(arena, new_pos);
@@ -176,7 +176,7 @@ INTERNAL void arena_release(Arena *arena) {
 }
 
 INTERNAL TempArena temp_begin(Arena *arena) {
-  u64 position = arena_pos(arena);
+  u64 position = arena_position(arena);
 
   return (TempArena){ .arena = arena, .position = position };
 }
