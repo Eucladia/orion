@@ -9,11 +9,17 @@ OUTPUT_PATH=
 
 # ----- Compiler stuff
 CC="clang"
-CC_COMMON="-std=c99 -Isrc/ -Wall -Wpedantic -Wno-initializer-overrides"
-RELEASE_FLAGS="-O2 -DBUILD_DEBUG=0 -gline-tables-only"
-DEBUG_FLAGS="-O0 -DBUILD_DEBUG=1 -g -fsanitize=address,undefined"
-FLAGS=
+CC_COMMON=(-std=c99 -Isrc/ -Wall -Wpedantic -Wno-initializer-overrides)
+RELEASE_FLAGS=(-O2 -DBUILD_DEBUG=0 -gline-tables-only)
+DEBUG_FLAGS=(-O0 -DBUILD_DEBUG=1 -g -fsanitize=address,undefined)
+FLAGS=()
 PROGRAM_ARGS=()
+
+BUILD_GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || true)
+
+if [ -n "$BUILD_GIT_HASH" ]; then
+  CC_COMMON+=("-DBUILD_GIT_HASH=$BUILD_GIT_HASH")
+fi
 
 # ----- Build config
 RUN=false
@@ -30,7 +36,7 @@ while [ $# -gt 0 ]; do
     run)       RUN=true                          ;;
     gcc|clang) CC="$1"                           ;;
     compdb)    WRITE_COMPDB=true                 ;;
-    # Pass rest the of the flags to program
+    # Pass rest of the flags to program
     --)        shift; PROGRAM_ARGS=("$@"); break ;;
   esac
 
@@ -38,9 +44,9 @@ while [ $# -gt 0 ]; do
 done
 
 if $RELEASE; then
-  FLAGS=$RELEASE_FLAGS
+  FLAGS=("${RELEASE_FLAGS[@]}")
 else
-  FLAGS=$DEBUG_FLAGS
+  FLAGS=("${DEBUG_FLAGS[@]}")
 fi
 
 OUTPUT_PATH="$BUILD_DIR/$BINARY_NAME"
@@ -57,7 +63,7 @@ if $WRITE_COMPDB; then
       if [ "$first" -eq 1 ]; then first=0; else printf ',\n'; fi
       printf '  {\n'
       printf '    "directory": "%s",\n' "$PWD"
-      printf '    "command": "%s %s %s -c %s",\n' "$CC" "$CC_COMMON" "$FLAGS" "$src"
+      printf '    "command": "%s %s %s -c %s",\n' "$CC" "${CC_COMMON[*]}" "${FLAGS[*]}" "$src"
       printf '    "file": "%s"\n' "$src"
       printf '  }'
     done
@@ -70,7 +76,7 @@ fi
 # ----- Output and run
 mkdir -p "$BUILD_DIR"
 
-$CC $CC_COMMON $FLAGS -o "$OUTPUT_PATH" "$SOURCE"
+"$CC" "${CC_COMMON[@]}" "${FLAGS[@]}" -o "$OUTPUT_PATH" "$SOURCE"
 
 if $RUN; then
   if [ "${#PROGRAM_ARGS[@]}" -gt 0 ]; then

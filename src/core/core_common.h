@@ -247,8 +247,9 @@ struct RangeUsize {
 #endif
 
 // ----- Macro helpers
-#define TOKEN_TO_STRING(a)  #a
-#define CONCAT_GLUE(a, b)   a##b
+#define STRINGIFY(a)        STRINGIFY_IMPL(a)
 #define CONCAT_TOKENS(a, b) CONCAT_GLUE(a, b)
+#define STRINGIFY_IMPL(a)   #a
+#define CONCAT_GLUE(a, b)   a##b
 
 #endif
