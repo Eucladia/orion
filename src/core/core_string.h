@@ -13,7 +13,7 @@ struct String8 {
   usize count;
 };
 
-#define STRING8_LITERAL(string) ((String8){ .ptr = (u8 *)(string), .count = sizeof(string "") - 1 })
+#define STRING8_LITERAL(string)      ((String8)STRING8_LITERAL_INIT(string))
 #define STRING8_LITERAL_INIT(string) { .ptr = (u8 *)(string), .count = sizeof(string "") - 1 }
 
 // ----- Character functions
