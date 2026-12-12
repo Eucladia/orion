@@ -8,7 +8,7 @@
 #elif COMPILER_CLANG || COMPILER_GCC
   #define TRAP() __builtin_trap()
 #else
-  #error "No trap intrinsic for this compiler"
+  #error "`Trap` intrinsic not found for this compiler"
 #endif
 
 #if COMPILER_MSVC || COMPILER_CLANG
@@ -16,7 +16,7 @@
 #elif COMPILER_GCC
   #define ALIGN_OF(T) __alignof__(T)
 #else
-  #error "No alignof for this compiler"
+  #error "`alignof` not found for this compiler"
 #endif
 
 #if COMPILER_CLANG
@@ -33,7 +33,7 @@
 #elif COMPILER_CLANG || COMPILER_GCC
   #define THREAD_LOCAL __thread
 #else
-  #error "No thread locals for this compiler"
+  #error "`Thread locals` not found for this compiler"
 #endif
 
 #if COMPILER_MSVC
@@ -41,7 +41,7 @@
 #elif COMPILER_CLANG || COMPILER_GCC
   #define ALWAYS_INLINE __attribute__((always_inline))
 #else
-  #error "No always inline for this compiler"
+  #error "`Always inline` not found for this compiler"
 #endif
 
 #if COMPILER_MSVC
@@ -49,7 +49,7 @@
 #elif COMPILER_CLANG || COMPILER_GCC
   #define NO_INLINE __attribute__((noinline))
 #else
-  #error "No inline for this compiler"
+  #error "`No inline` not found for this compiler"
 #endif
 
 #define COMPILER_PRAGMA(x) _Pragma(#x)
