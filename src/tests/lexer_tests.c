@@ -691,9 +691,7 @@ INTERNAL void lexer_expect_tokens_impl(
   b32 tokens_mismatched = 0;
 
   if (tokens.count != expected_count) {
-    test_failf(
-      t, failed_at, "Expected `%zu` tokens, got `%zu` tokens.", expected_count, tokens.count
-    );
+    test_failf(t, failed_at, "Expected %zu tokens, got %zu tokens.", expected_count, tokens.count);
     tokens_mismatched = 1;
   }
 
