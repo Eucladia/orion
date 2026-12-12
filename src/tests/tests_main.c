@@ -21,9 +21,13 @@ GLOBAL TestSuite ALL_TESTS[] = {
 };
 
 INTERNAL void main_thread_entry_point(int argc, char **argv) {
-  TestContext test_ctx = { .arena = ARENA_ALLOC(), .current_test = NULL, .checks_failed = 0 };
-  usize tests_passed   = 0;
-  usize tests_failed   = 0;
+  TestContext test_ctx = { 0 };
+  test_ctx.arena       = ARENA_ALLOC();
+
+  usize total_checks_count  = 0;
+  usize total_checks_passed = 0;
+  usize tests_passed        = 0;
+  usize tests_failed        = 0;
 
   for (usize i = 0; i < ARRAY_COUNT(ALL_TESTS); i++) {
     TestSuite *suite = &ALL_TESTS[i];
@@ -37,25 +41,33 @@ INTERNAL void main_thread_entry_point(int argc, char **argv) {
 
       test->fn(&test_ctx);
 
-      if (test_ctx.checks_failed) {
+      if (test_ctx.failures) {
         tests_failed++;
       } else {
         String8 file_name = test_ctx.current_test->file_name;
         String8 test_name = test_ctx.current_test->test_name;
 
         printf(
-          "[PASSED] [%.*s:%zu] [%.*s]\n", STRING8_FORMAT_UNPACK(file_name),
-          test_ctx.current_test->fn_line, STRING8_FORMAT_UNPACK(test_name)
+          "[PASSED] [%.*s:%zu] [%.*s]: All %zu checks passed.\n", STRING8_FORMAT_UNPACK(file_name),
+          test_ctx.current_test->fn_line, STRING8_FORMAT_UNPACK(test_name), test_ctx.checks_count
         );
 
         tests_passed++;
       }
 
-      test_ctx.checks_failed = 0;
+      total_checks_count += test_ctx.checks_count;
+      total_checks_passed += test_ctx.checks_passed;
+
+      test_ctx.failures      = 0;
+      test_ctx.checks_count  = 0;
+      test_ctx.checks_passed = 0;
 
       temp_end(temp);
     }
   }
 
-  printf("\nTests Passed: %zu\nTests Failed: %zu\n", tests_passed, tests_failed);
+  printf(
+    "\nChecks Passed: %zu/%zu, Tests Passed: %zu/%zu.\n", total_checks_passed, total_checks_count,
+    tests_passed, tests_failed + tests_passed
+  );
 }

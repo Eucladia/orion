@@ -9,7 +9,9 @@ typedef void TestFn(TestContext *t);
 struct TestContext {
   Arena *arena;
   TestCase *current_test;
-  usize checks_failed;
+  usize checks_passed;
+  usize checks_count;
+  usize failures;
 };
 
 struct TestCase {

@@ -685,6 +685,9 @@ INTERNAL void lexer_expect_tokens_impl(
   TestContext *t, String8 source, I8085_LexerTokenArray tokens, LexerExpectedToken *expected,
   usize expected_count, usize failed_at
 ) {
+  t->checks_count++;
+
+  usize prev_failures   = t->failures;
   b32 tokens_mismatched = 0;
 
   if (tokens.count != expected_count) {
@@ -747,11 +750,19 @@ INTERNAL void lexer_expect_tokens_impl(
   if (!tokens_mismatched && prev_end != source.count) {
     test_failf(t, failed_at, "Missing source tokens after index %zu.", prev_end);
   }
+
+  if (prev_failures == t->failures) {
+    t->checks_passed++;
+  }
 }
 
 INTERNAL void
 lexer_expect_no_tokens_impl(TestContext *t, I8085_LexerTokenArray tokens, usize failed_at) {
-  if (tokens.count != 0) {
+  t->checks_count++;
+
+  if (tokens.count == 0) {
+    t->checks_passed++;
+  } else {
     String8List token_msg_list = { 0 };
     usize max_tokens_to_show   = 5;
     usize loop_count           = MIN(tokens.count, max_tokens_to_show);
@@ -788,6 +799,9 @@ INTERNAL void lexer_expect_diagnostics_impl(
   TestContext *t, String8 source, I8085_LexerDiagnosticList diags,
   LexerExpectedDiagnostic *expected, usize expected_count, usize failed_at
 ) {
+  t->checks_count++;
+
+  usize prev_failures = t->failures;
 
   if (diags.count != expected_count) {
     test_failf(t, failed_at, "Expected %zu diagnostics, got %zu.", expected_count, diags.count);
@@ -828,11 +842,19 @@ INTERNAL void lexer_expect_diagnostics_impl(
 
     got_diag = got_diag->next;
   }
+
+  if (prev_failures == t->failures) {
+    t->checks_passed++;
+  }
 }
 
 INTERNAL void
 lexer_expect_no_diagnostics_impl(TestContext *t, I8085_LexerDiagnosticList diags, usize failed_at) {
-  if (diags.count != 0) {
+  t->checks_count++;
+
+  if (diags.count == 0) {
+    t->checks_passed++;
+  } else {
     String8List diag_msg_list   = { 0 };
     I8085_LexerDiagnostic *diag = diags.first;
     usize max_diags_to_show     = 5;

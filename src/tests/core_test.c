@@ -1,5 +1,5 @@
 INTERNAL void test_failf(TestContext *t, usize failing_line, const char *fmt, ...) {
-  t->checks_failed++;
+  t->failures++;
 
   va_list args;
   va_start(args, fmt);
@@ -21,21 +21,33 @@ INTERNAL void test_failf(TestContext *t, usize failing_line, const char *fmt, ..
   va_end(args);
 }
 
-INTERNAL void expect_true_impl(TestContext *t, b32 got, String8 expr_str, usize failed_at) {
-  if (!got) {
+INTERNAL void expect_true_impl(TestContext *t, b32 expr, String8 expr_str, usize failed_at) {
+  t->checks_count++;
+
+  if (expr) {
+    t->checks_passed++;
+  } else {
     test_failf(t, failed_at, "Expected `%.*s` to be true.", STRING8_FORMAT_UNPACK(expr_str));
   }
 }
 
 INTERNAL void expect_eq_usize_impl(TestContext *t, usize got, usize expected, usize failed_at) {
-  if (got != expected) {
+  t->checks_count++;
+
+  if (got == expected) {
+    t->checks_passed++;
+  } else {
     test_failf(t, failed_at, "Expected %zu, got %zu.", expected, got);
   }
 }
 
 INTERNAL void
 expect_eq_string8_impl(TestContext *t, String8 got, String8 expected, usize failed_at) {
-  if (!string8_equal(got, expected)) {
+  t->checks_count++;
+
+  if (string8_equal(got, expected)) {
+    t->checks_passed++;
+  } else {
     test_failf(
       t, failed_at, "Expected `%.*s`, got `%.*s`.", STRING8_FORMAT_UNPACK(expected),
       STRING8_FORMAT_UNPACK(got)
