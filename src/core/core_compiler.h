@@ -52,6 +52,18 @@
   #error "No inline for this compiler"
 #endif
 
-// TODO: Atomics here?
+#define COMPILER_PRAGMA(x) _Pragma(#x)
+
+#if COMPILER_CLANG || COMPILER_GCC
+  #define DIAGNOSTIC_PUSH()                    _Pragma("GCC diagnostic push")
+  #define DIAGNOSTIC_POP()                     _Pragma("GCC diagnostic pop")
+  #define DIAGNOSTIC_IGNORE(FLAG)              COMPILER_PRAGMA(GCC diagnostic ignored FLAG)
+  #define DIAGNOSTIC_IGNORE_UNUSED_FUNCTIONS() DIAGNOSTIC_IGNORE("-Wunused-function")
+#else
+  #define DIAGNOSTIC_PUSH()
+  #define DIAGNOSTIC_POP()
+  #define DIAGNOSTIC_IGNORE(FLAG)
+  #define DIAGNOSTIC_IGNORE_UNUSED_FUNCTIONS()
+#endif
 
 #endif

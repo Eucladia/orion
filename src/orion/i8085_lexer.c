@@ -34,7 +34,7 @@ INTERNAL I8085_LexerParseResult i8085_lex_string8(Arena *arena, String8 program)
             }
 
             i8085_lexer_diagnostic_list_pushf(
-              arena, &diags, invalid_ascii_start, i, "Strings must contain only ASCII characters."
+              arena, &diags, invalid_ascii_start, i, "Strings must contain only ASCII characters"
             );
             continue;
           }
@@ -57,12 +57,12 @@ INTERNAL I8085_LexerParseResult i8085_lex_string8(Arena *arena, String8 program)
         if (!string_was_closed) {
           if (i < program.count) {
             i8085_lexer_diagnostic_list_pushf(
-              arena, &diags, span_start, i, "Expected closing quote, but got linebreak."
+              arena, &diags, span_start, i, "Expected closing quote, but got linebreak"
             );
           } else {
 
             i8085_lexer_diagnostic_list_pushf(
-              arena, &diags, span_start, i, "Expected closing quote, but got EOF."
+              arena, &diags, span_start, i, "Expected closing quote, but got EOF"
             );
           }
         }

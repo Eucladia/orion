@@ -214,6 +214,7 @@ struct RangeUsize {
 
 #define RANGE(kind, from, to) ((CONCAT_TOKENS(Range, kind)){ .min = from, .max = to })
 #define RANGE_COUNT(range)    ((range).max - (range).min)
+#define RANGE_EQUAL(r1, r2)   ((r1).min == (r2).min && (r1).max == (r2).max)
 #define ARRAY_COUNT(array)    (sizeof(array) / sizeof((array)[0]))
 
 #define MEMORY_ZERO(base_ptr, size)           memset((base_ptr), 0, (size))
@@ -247,9 +248,10 @@ struct RangeUsize {
 #endif
 
 // ----- Macro helpers
-#define STRINGIFY(a)        STRINGIFY_IMPL(a)
+#define STRINGIFY_VALUE(a) STRINGIFY_IMPL(a)
+#define STRINGIFY(a)       #a
+
 #define CONCAT_TOKENS(a, b) CONCAT_GLUE(a, b)
-#define STRINGIFY_IMPL(a)   #a
 #define CONCAT_GLUE(a, b)   a##b
 
 #endif

@@ -13,8 +13,22 @@ struct String8 {
   usize count;
 };
 
-#define STRING8_LITERAL(string)      ((String8)STRING8_LITERAL_INIT(string))
-#define STRING8_LITERAL_INIT(string) { .ptr = (u8 *)(string), .count = sizeof(string "") - 1 }
+typedef struct String8Node String8Node;
+struct String8Node {
+  String8Node *next;
+  String8 string;
+};
+
+typedef struct String8List String8List;
+struct String8List {
+  String8Node *first;
+  String8Node *last;
+  usize node_count;
+  usize total_size;
+};
+
+#define STRING8_LIT(string)      ((String8)STRING8_LIT_INIT(string))
+#define STRING8_LIT_INIT(string) { .ptr = (u8 *)(string), .count = sizeof(string "") - 1 }
 
 // ----- Character functions
 
@@ -33,12 +47,18 @@ INTERNAL b32 char_equal_case_insensitive(u8 a, u8 b);
 
 // ----- String functions
 
-// Copies the underlying bytes in a string, additionally null terminating it
 INTERNAL String8 string8_copy(Arena *arena, String8 string);
 INTERNAL String8 string8_format_v(Arena *arena, const char *format, va_list args);
 INTERNAL String8 string8_format(Arena *arena, const char *format, ...);
 
 INTERNAL b32 string8_equal(String8 a, String8 b);
 INTERNAL b32 string8_equal_case_insensitive(String8 a, String8 b);
+INTERNAL b32 string8_contains(String8 string, String8 search);
+
+INTERNAL String8 string8_substring(String8 string, RangeUsize range);
+
+INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...);
+INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string);
+INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator);
 
 #endif

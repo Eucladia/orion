@@ -111,6 +111,11 @@ INTERNAL b32 string8_equal(String8 a, String8 b) {
 
   // NOTE: Calling `memcmp` with a NULL pointer is UB, even if the bytes to compare is 0,
   // so we need to do some kind of null check before
+  if (a.count == 0 || b.count == 0) {
+    // Both are empty strings in this case
+    return 1;
+  }
+
   return a.ptr == b.ptr || MEMORY_COMPARE(a.ptr, b.ptr, a.count) == 0;
 }
 
@@ -129,4 +134,89 @@ INTERNAL b32 string8_equal_case_insensitive(String8 a, String8 b) {
   }
 
   return 1;
+}
+
+INTERNAL b32 string8_contains(String8 string, String8 search) {
+  // Empty string is always valid
+  if (search.count == 0) {
+    return 1;
+  } else if (search.count > string.count) {
+    return 0;
+  }
+
+  b32 found = 0;
+
+  for (usize i = 0; i + search.count <= string.count; i++) {
+    if (string.ptr[i] != search.ptr[0]) {
+
+      continue;
+    }
+
+    if (MEMORY_COMPARE(&string.ptr[i + 1], &search.ptr[1], search.count - 1) == 0) {
+      found = 1;
+      break;
+    }
+  }
+
+  return found;
+}
+
+INTERNAL String8 string8_substring(String8 string, RangeUsize range) {
+  String8 res = { 0 };
+
+  if (range.min < range.max && range.max <= string.count) {
+    res.ptr   = &string.ptr[range.min];
+    res.count = RANGE_COUNT(range);
+  }
+
+  return res;
+}
+
+INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...) {
+  va_list args;
+  va_start(args, fmt);
+
+  String8 string = string8_format_v(arena, fmt, args);
+
+  va_end(args);
+
+  string8_list_push(arena, list, string);
+}
+
+INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string) {
+  String8Node *node = PUSH_STRUCT_NO_ZERO(arena, String8Node);
+  node->string      = string;
+
+  SLL_QUEUE_PUSH(list->first, list->last, node);
+
+  list->node_count++;
+  list->total_size += string.count;
+}
+
+INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator) {
+  usize sep_count    = list->node_count ? (list->node_count - 1) * separator.count : 0;
+  usize joined_count = list->total_size + sep_count;
+  // Add another byte for convenient null termination
+  u8 *buffer    = PUSH_ARRAY_NO_ZERO(arena, u8, joined_count + 1);
+  u8 *write_ptr = buffer;
+
+  for (String8Node *node = list->first; node; node = node->next) {
+    if (node->string.count) {
+      MEMORY_COPY(write_ptr, node->string.ptr, node->string.count);
+      write_ptr += node->string.count;
+    }
+
+    if (separator.count && node->next) {
+      MEMORY_COPY(write_ptr, separator.ptr, separator.count);
+      write_ptr += separator.count;
+    }
+  }
+
+  buffer[joined_count] = '\0';
+
+  String8 res = { 0 };
+  res.ptr     = buffer;
+  res.count   = joined_count;
+
+  return res;
 }

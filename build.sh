@@ -32,10 +32,11 @@ WRITE_COMPDB=false
 # ----- Collect args
 while [ $# -gt 0 ]; do
   case "$1" in
-    release)   RELEASE=true                      ;;
-    run)       RUN=true                          ;;
-    gcc|clang) CC="$1"                           ;;
-    compdb)    WRITE_COMPDB=true                 ;;
+    release)          RELEASE=true                      ;;
+    run)              RUN=true                          ;;
+    gcc|clang)        CC="$1"                           ;;
+    compdb)           WRITE_COMPDB=true                 ;;
+    test|tests)       SOURCE="src/tests/main.c"; BINARY_NAME="orion_tests" ;;
     # Pass rest of the flags to program
     --)        shift; PROGRAM_ARGS=("$@"); break ;;
   esac
@@ -53,7 +54,7 @@ OUTPUT_PATH="$BUILD_DIR/$BINARY_NAME"
 
 # ----- Generate the compilation database for the LSP
 if $WRITE_COMPDB; then
-  TARGET_SOURCES=(src/orion/main.c)
+  TARGET_SOURCES=(src/orion/main.c src/tests/main.c)
 
   {
     printf '[\n'
@@ -70,7 +71,7 @@ if $WRITE_COMPDB; then
     printf '\n]\n'
   } > compile_commands.json
 
-  printf "[CDB]: Wrote compile_commands.json file.\n\n"
+  printf "[BUILD] [LSP]: Wrote compile_commands.json file.\n\n"
 fi
 
 # ----- Output and run

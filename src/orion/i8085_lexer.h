@@ -95,6 +95,25 @@ struct I8085_LexerParseResult {
   I8085_LexerDiagnosticList diagnostics;
 };
 
+GLOBAL const String8 I8085_LEXER_TOKEN_KIND_STRINGS[] = {
+  [I8085_LexerTokenKind_Null]             = STRING8_LIT_INIT("Null"),
+  [I8085_LexerTokenKind_String]           = STRING8_LIT_INIT("String"),
+  [I8085_LexerTokenKind_Colon]            = STRING8_LIT_INIT("Colon"),
+  [I8085_LexerTokenKind_Comma]            = STRING8_LIT_INIT("Comma"),
+  [I8085_LexerTokenKind_Comment]          = STRING8_LIT_INIT("Comment"),
+  [I8085_LexerTokenKind_Numeric]          = STRING8_LIT_INIT("Numeric"),
+  [I8085_LexerTokenKind_Identifier]       = STRING8_LIT_INIT("Identifier"),
+  [I8085_LexerTokenKind_Instruction]      = STRING8_LIT_INIT("Instruction"),
+  [I8085_LexerTokenKind_Directive]        = STRING8_LIT_INIT("Directive"),
+  [I8085_LexerTokenKind_Register]         = STRING8_LIT_INIT("Register"),
+  [I8085_LexerTokenKind_Operator]         = STRING8_LIT_INIT("Operator"),
+  [I8085_LexerTokenKind_LeftParenthesis]  = STRING8_LIT_INIT("LeftParenthesis"),
+  [I8085_LexerTokenKind_RightParenthesis] = STRING8_LIT_INIT("RightParenthesis"),
+  [I8085_LexerTokenKind_Whitespace]       = STRING8_LIT_INIT("Whitespace"),
+  [I8085_LexerTokenKind_Linebreak]        = STRING8_LIT_INIT("Linebreak"),
+  [I8085_LexerTokenKind_Invalid]          = STRING8_LIT_INIT("Invalid"),
+};
+
 // ----- Lexer functions
 
 INTERNAL I8085_LexerParseResult i8085_lex_string8(Arena *arena, String8 program);
