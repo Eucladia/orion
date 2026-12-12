@@ -146,9 +146,8 @@ INTERNAL b32 string8_contains(String8 string, String8 search) {
 
   b32 found = 0;
 
-  for (usize i = 0; i + search.count <= string.count; i++) {
+  for (usize i = 0; i <= string.count - search.count; i++) {
     if (string.ptr[i] != search.ptr[0]) {
-
       continue;
     }
 
