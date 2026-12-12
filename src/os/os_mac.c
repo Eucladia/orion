@@ -16,9 +16,10 @@ INTERNAL b32 os_memory_commit(void *pointer, usize size) {
   return 1;
 }
 
-INTERNAL void os_memory_decommit(void *pointer, usize size) {
-  madvise(pointer, size, MADV_DONTNEED);
-  mprotect(pointer, size, PROT_NONE);
+INTERNAL b32 os_memory_decommit(void *pointer, usize size) {
+  void *res = mmap(NULL, size, PROT_NONE, MAP_ANON | MAP_PRIVATE | MAP_FIXED, -1, 0);
+
+  return res == pointer;
 }
 
 INTERNAL void os_memory_release(void *pointer, usize size) {

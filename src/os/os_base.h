@@ -29,7 +29,7 @@ enum {
 
 INTERNAL void *os_memory_reserve(usize size);
 INTERNAL b32 os_memory_commit(void *pointer, usize size);
-INTERNAL void os_memory_decommit(void *pointer, usize size);
+INTERNAL b32 os_memory_decommit(void *pointer, usize size);
 INTERNAL void os_memory_release(void *pointer, usize size);
 
 // ----- System
