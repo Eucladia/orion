@@ -3,7 +3,7 @@ set -eu
 
 # ----- Output
 BUILD_DIR="out"
-SOURCE="src/orion/main.c"
+SOURCE="src/orion/orion_main.c"
 BINARY_NAME="orion"
 OUTPUT_PATH=
 
@@ -36,7 +36,7 @@ while [ $# -gt 0 ]; do
     run)              RUN=true                          ;;
     gcc|clang)        CC="$1"                           ;;
     compdb)           WRITE_COMPDB=true                 ;;
-    test|tests)       SOURCE="src/tests/main.c"; BINARY_NAME="orion_tests" ;;
+    test|tests)       SOURCE="src/tests/tests_main.c"; BINARY_NAME="orion_tests" ;;
     # Pass rest of the flags to program
     --)        shift; PROGRAM_ARGS=("$@"); break ;;
   esac
@@ -54,7 +54,7 @@ OUTPUT_PATH="$BUILD_DIR/$BINARY_NAME"
 
 # ----- Generate the compilation database for the LSP
 if $WRITE_COMPDB; then
-  TARGET_SOURCES=(src/orion/main.c src/tests/main.c)
+  TARGET_SOURCES=(src/orion/orion_main.c src/tests/tests_main.c)
 
   {
     printf '[\n'
