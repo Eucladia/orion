@@ -9,7 +9,7 @@ OUTPUT_PATH=
 
 # ----- Compiler stuff
 CC="clang"
-CC_COMMON=(-std=c99 -Isrc/ -Wall -Wpedantic -Wno-initializer-overrides)
+CC_COMMON=(-std=c99 -Isrc/ -Wall -Wpedantic -Wno-initializer-overrides -fno-omit-frame-pointer)
 RELEASE_FLAGS=(-O2 -DBUILD_DEBUG=0 -gline-tables-only)
 DEBUG_FLAGS=(-O0 -DBUILD_DEBUG=1 -g -fsanitize=address,undefined)
 FLAGS=()
