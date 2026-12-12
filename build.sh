@@ -77,7 +77,8 @@ fi
 # ----- Output and run
 mkdir -p "$BUILD_DIR"
 
-"$CC" "${CC_COMMON[@]}" "${FLAGS[@]}" -o "$OUTPUT_PATH" "$SOURCE"
+TIMEFORMAT=$'\n[BUILD]: Compiled in %3Rs.\n'
+time  "$CC" "${CC_COMMON[@]}" "${FLAGS[@]}" -o "$OUTPUT_PATH" "$SOURCE"
 
 if $RUN; then
   if [ "${#PROGRAM_ARGS[@]}" -gt 0 ]; then
