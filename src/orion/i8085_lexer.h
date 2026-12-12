@@ -116,7 +116,7 @@ GLOBAL const String8 I8085_LEXER_TOKEN_KIND_STRINGS[] = {
 
 // ----- Lexer functions
 
-INTERNAL I8085_LexerParseResult i8085_lex_string8(Arena *arena, String8 program);
+INTERNAL I8085_LexerParseResult i8085_lexer_parse_from_string8(Arena *arena, String8 program);
 INTERNAL void i8085_lexer_token_list_push(
   Arena *arena, I8085_LexerTokenList *tokens, I8085_LexerTokenKind token_kind, usize span_start,
   usize span_end

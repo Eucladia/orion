@@ -1,4 +1,4 @@
-INTERNAL I8085_LexerParseResult i8085_lex_string8(Arena *arena, String8 program) {
+INTERNAL I8085_LexerParseResult i8085_lexer_parse_from_string8(Arena *arena, String8 program) {
   I8085_LexerTokenList tokens     = { 0 };
   I8085_LexerDiagnosticList diags = { 0 };
   usize i                         = 0;

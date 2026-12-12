@@ -4,7 +4,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Single char string
   {
     String8 src                   = STRING8_LIT("MVI A, 'F'");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "A"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(String, "'F'"),
@@ -16,7 +16,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Multi-char string
   {
     String8 src                   = STRING8_LIT("MVI A, 'FOO'");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "A"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(String, "'FOO'"),
@@ -28,7 +28,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Unclosed single char string
   {
     String8 src                   = STRING8_LIT("MVI A, 'F");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "A"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(String, "'F"),
@@ -41,7 +41,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Unclosed multi-char string
   {
     String8 src                   = STRING8_LIT("MVI A, 'FOO");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "A"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(String, "'FOO"),
@@ -54,7 +54,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Unclosed multi-char escaped string
   {
     String8 src                   = STRING8_LIT("MVI A, 'FOO''S BAR");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "),
       LEX_TOK_LIT(Register, "A"),      LEX_TOK_LIT(Comma, ","),
@@ -68,7 +68,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Multi-char escaped string
   {
     String8 src                   = STRING8_LIT("MVI A, 'FOO''S BAR'");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "),
       LEX_TOK_LIT(Register, "A"),      LEX_TOK_LIT(Comma, ","),
@@ -81,7 +81,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Escaped multi-char string followed by instruction
   {
     String8 src                   = STRING8_LIT("MVI A, 'FOO''S BAR'\nHLT");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "),
       LEX_TOK_LIT(Register, "A"),      LEX_TOK_LIT(Comma, ","),
@@ -95,7 +95,7 @@ TEST_DEF(lexer_strings, t) {
   // ----- Unclosed multi char string followed by instruction
   {
     String8 src                   = STRING8_LIT("MVI A, 'FOO''S BAR\nHLT");
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "),
       LEX_TOK_LIT(Register, "A"),      LEX_TOK_LIT(Comma, ","),
@@ -114,7 +114,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/add_two_bytes.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "LXI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "H"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Numeric, "2000H"),
@@ -143,7 +143,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/even_numbers_in_array.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "),
       LEX_TOK_LIT(Register, "C"),      LEX_TOK_LIT(Comma, ","),
@@ -206,7 +206,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/max_array_value.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "LXI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "H"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Numeric, "0050H"),
@@ -243,7 +243,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/min_num_in_n_array.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "LXI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "H"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Numeric, "0030H"),
@@ -297,7 +297,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/num_zeros_in_byte.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "LXI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "H"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Numeric, "0030H"),
@@ -348,7 +348,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/occurrences_of_num.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "LXI"),
       LEX_TOK_LIT(Whitespace, " "),
@@ -440,7 +440,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/ones_complement.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "A"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Numeric, "85H"),
@@ -461,7 +461,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/pos_or_neg.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Comment, "; Stores 0 in 0x2055 if the number is positive, and 1 if negative"),
       LEX_TOK_LIT(Linebreak, "\n"),
@@ -526,7 +526,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/sum_of_array.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"),
       LEX_TOK_LIT(Whitespace, " "),
@@ -630,7 +630,7 @@ TEST_DEF(lexer_test_files, t) {
     String8 file = STRING8_LIT("./test_files/twos_complement.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
-    I8085_LexerParseResult res    = i8085_lex_string8(t->arena, src);
+    I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
     LexerExpectedToken exp_toks[] = {
       LEX_TOK_LIT(Instruction, "MVI"), LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Register, "A"),
       LEX_TOK_LIT(Comma, ","),         LEX_TOK_LIT(Whitespace, " "), LEX_TOK_LIT(Numeric, "65H"),
@@ -653,7 +653,7 @@ TEST_DEF(lexer_test_files, t) {
 
 TEST_DEF(lexer_empty_input, t) {
   String8 src                = STRING8_LIT("");
-  I8085_LexerParseResult res = i8085_lex_string8(t->arena, src);
+  I8085_LexerParseResult res = i8085_lexer_parse_from_string8(t->arena, src);
   LEXER_EXPECT_NO_TOKENS(t, res.tokens);
   LEXER_EXPECT_NO_DIAGNOSTICS(t, res.diagnostics);
 }
@@ -661,7 +661,7 @@ TEST_DEF(lexer_empty_input, t) {
 TEST_DEF(lexer_lossless, t) {
   String8 src = os_file_read_from_path(t->arena, STRING8_LIT("./test_files/add_two_bytes.asm"));
   EXPECT_TRUE(t, src.count > 0);
-  I8085_LexerParseResult res       = i8085_lex_string8(t->arena, src);
+  I8085_LexerParseResult res       = i8085_lexer_parse_from_string8(t->arena, src);
   String8List reconstructed_chunks = { 0 };
   TempArena scratch                = SCRATCH_BEGIN(&t->arena, 1);
 
