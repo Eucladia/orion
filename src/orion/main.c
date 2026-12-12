@@ -10,8 +10,6 @@ DIAGNOSTIC_IGNORE_UNUSED_FUNCTIONS()
 #include "orion/i8085_include.c"
 DIAGNOSTIC_POP()
 
-#include <stdio.h>
-
 typedef struct Node Node;
 struct Node {
   Node *next;

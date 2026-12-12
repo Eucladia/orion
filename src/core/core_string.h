@@ -1,9 +1,6 @@
 #ifndef CORE_STRING_H
 #define CORE_STRING_H
 
-#include <stdio.h>
-#include <stdarg.h>
-
 // A slice of bytes.
 typedef struct String8 Pod;
 
