@@ -163,7 +163,7 @@ int main(int argc, char **argv) {
 
   // Extract system info
   {
-    usize page_size = (usize)sysconf(_SC_PAGE_SIZE);
+    usize page_size = getpagesize();
 
     MACOS_STATE.system_info.page_size              = page_size;
     MACOS_STATE.system_info.allocation_granularity = page_size;
