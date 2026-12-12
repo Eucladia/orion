@@ -12,8 +12,8 @@ INTERNAL void test_failf(TestContext *t, usize failing_line, const char *fmt, ..
   String8 err_msg = string8_format_v(scratch.arena, fmt, args);
 
   printf(
-    "[FAILED] [%.*s:%zu] [%.*s]: %.*s\n", (int)file_name.count, file_name.ptr, failing_line,
-    (int)test_name.count, test_name.ptr, (int)err_msg.count, err_msg.ptr
+    "[FAILED] [%.*s:%zu] [%.*s]: %.*s\n", STRING8_FORMAT_UNPACK(file_name), failing_line,
+    STRING8_FORMAT_UNPACK(test_name), STRING8_FORMAT_UNPACK(err_msg)
   );
 
   SCRATCH_END(scratch);
@@ -23,25 +23,22 @@ INTERNAL void test_failf(TestContext *t, usize failing_line, const char *fmt, ..
 
 INTERNAL void expect_true_impl(TestContext *t, b32 got, String8 expr_str, usize failed_at) {
   if (!got) {
-    const char *fmt = "Expected `%.*s` to be true.";
-
-    test_failf(t, failed_at, fmt, (int)expr_str.count, expr_str.ptr);
+    test_failf(t, failed_at, "Expected `%.*s` to be true.", STRING8_FORMAT_UNPACK(expr_str));
   }
 }
 
 INTERNAL void expect_eq_usize_impl(TestContext *t, usize got, usize expected, usize failed_at) {
   if (got != expected) {
-    const char *fmt = "Expected %zu, got %zu.";
-
-    test_failf(t, failed_at, fmt, expected, got);
+    test_failf(t, failed_at, "Expected %zu, got %zu.", expected, got);
   }
 }
 
 INTERNAL void
 expect_eq_string8_impl(TestContext *t, String8 got, String8 expected, usize failed_at) {
   if (!string8_equal(got, expected)) {
-    const char *fmt = "Expected `%.*s`, got `%.*s`.";
-
-    test_failf(t, failed_at, fmt, (int)expected.count, expected.ptr, (int)got.count, got.ptr);
+    test_failf(
+      t, failed_at, "Expected `%.*s`, got `%.*s`.", STRING8_FORMAT_UNPACK(expected),
+      STRING8_FORMAT_UNPACK(got)
+    );
   }
 }

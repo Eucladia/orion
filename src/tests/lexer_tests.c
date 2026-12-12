@@ -731,13 +731,13 @@ INTERNAL void lexer_expect_tokens_impl(
 
       test_failf(
         t, failed_at, "token[%zu]: Expected `%.*s` (`%.*s` token), got `%.*s` (`%.*s` token).", i,
-        (int)expected_token.source.count, expected_token.source.ptr, (int)exp_kind_str.count,
-        exp_kind_str.ptr, (int)got_str.count, got_str.ptr, (int)got_kind_str.count, got_kind_str.ptr
+        STRING8_FORMAT_UNPACK(expected_token.source), STRING8_FORMAT_UNPACK(exp_kind_str),
+        STRING8_FORMAT_UNPACK(got_str), STRING8_FORMAT_UNPACK(got_kind_str)
       );
     } else if (!string8_equal(got_str, expected_token.source)) {
       test_failf(
         t, failed_at, "token[%zu]: Expected `%.*s`, got `%.*s`.", i,
-        (int)expected_token.source.count, expected_token.source.ptr, (int)got_str.count, got_str.ptr
+        STRING8_FORMAT_UNPACK(expected_token.source), STRING8_FORMAT_UNPACK(got_str)
       );
     }
 
@@ -763,7 +763,7 @@ lexer_expect_no_tokens_impl(TestContext *t, I8085_LexerTokenArray tokens, usize 
 
       string8_list_pushf(
         scratch.arena, &token_msg_list, "  %zu: `%.*s` at span [%zu, %zu).", i + 1,
-        (int)token_kind_str.count, token_kind_str.ptr, token.span.min, token.span.max
+        STRING8_FORMAT_UNPACK(token_kind_str), token.span.min, token.span.max
       );
     }
 
@@ -779,7 +779,7 @@ lexer_expect_no_tokens_impl(TestContext *t, I8085_LexerTokenArray tokens, usize 
 
     test_failf(
       t, failed_at, "Expected 0 tokens, got %zu instead. Tokens:\n%.*s", tokens.count,
-      (int)token_msg.count, token_msg.ptr
+      STRING8_FORMAT_UNPACK(token_msg)
     );
   }
 }
@@ -812,8 +812,8 @@ INTERNAL void lexer_expect_diagnostics_impl(
       test_failf(
         t, failed_at,
         "diagnostics[%zu]: Expected span [%zu, %zu) (`%.*s`), got [%zu, %zu) (`%.*s`).", i,
-        exp_diag.span.min, exp_diag.span.max, (int)exp_source_str.count, exp_source_str.ptr,
-        got_diag->span.min, got_diag->span.max, (int)got_source_str.count, got_source_str.ptr
+        exp_diag.span.min, exp_diag.span.max, STRING8_FORMAT_UNPACK(exp_source_str),
+        got_diag->span.min, got_diag->span.max, STRING8_FORMAT_UNPACK(got_source_str)
       );
       // Make this unrecoverable to prevent a cascade of errors
       break;
@@ -822,8 +822,7 @@ INTERNAL void lexer_expect_diagnostics_impl(
     if (!string8_contains(got_diag->message, exp_diag.containing)) {
       test_failf(
         t, failed_at, "diagnostics[%zu]: Expected diagnostic containing `%.*s`, but got `%.*s`.", i,
-        (int)exp_diag.containing.count, exp_diag.containing.ptr, (int)got_diag->message.count,
-        got_diag->message.ptr
+        STRING8_FORMAT_UNPACK(exp_diag.containing), STRING8_FORMAT_UNPACK(got_diag->message)
       );
     }
 
@@ -843,7 +842,7 @@ lexer_expect_no_diagnostics_impl(TestContext *t, I8085_LexerDiagnosticList diags
     for (usize i = 0; i < loop_count; i++) {
       string8_list_pushf(
         scratch.arena, &diag_msg_list, "  %zu: `%.*s` at span [%zu, %zu).", i + 1,
-        (int)diag->message.count, diag->message.ptr, diag->span.min, diag->span.max
+        STRING8_FORMAT_UNPACK(diag->message), diag->span.min, diag->span.max
       );
       diag = diag->next;
     }
@@ -860,7 +859,7 @@ lexer_expect_no_diagnostics_impl(TestContext *t, I8085_LexerDiagnosticList diags
 
     test_failf(
       t, failed_at, "Expected 0 diagnostics, got %zu instead. Diagnostics:\n%.*s", diags.count,
-      (int)diag_msg.count, diag_msg.ptr
+      STRING8_FORMAT_UNPACK(diag_msg)
     );
   }
 }

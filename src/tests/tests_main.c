@@ -44,8 +44,8 @@ INTERNAL void main_thread_entry_point(int argc, char **argv) {
         String8 test_name = test_ctx.current_test->test_name;
 
         printf(
-          "[PASSED] [%.*s:%zu] [%.*s]\n", (int)file_name.count, file_name.ptr,
-          test_ctx.current_test->fn_line, (int)test_name.count, test_name.ptr
+          "[PASSED] [%.*s:%zu] [%.*s]\n", STRING8_FORMAT_UNPACK(file_name),
+          test_ctx.current_test->fn_line, STRING8_FORMAT_UNPACK(test_name)
         );
 
         tests_passed++;

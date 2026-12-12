@@ -24,8 +24,9 @@ struct String8List {
   usize total_size;
 };
 
-#define STRING8_LIT(string)      ((String8)STRING8_LIT_INIT(string))
-#define STRING8_LIT_INIT(string) { .ptr = (u8 *)(string), .count = sizeof(string "") - 1 }
+#define STRING8_LIT(string)            ((String8)STRING8_LIT_INIT(string))
+#define STRING8_LIT_INIT(string)       { .ptr = (u8 *)(string), .count = sizeof(string "") - 1 }
+#define STRING8_FORMAT_UNPACK(string8) (int)(string8).count, (char *)(string8).ptr
 
 // ----- Character functions
 

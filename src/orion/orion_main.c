@@ -54,8 +54,8 @@ INTERNAL void main_thread_entry_point(int argc, char **argv) {
   String8 fake_file = os_file_read_from_path(arena, STRING8_LIT(""));
 
   printf(
-    "\nreading add_two_bytes.asm file:\n%.*s\n\nempty file:\n%.*s", (int)add_two_bytes.count,
-    add_two_bytes.ptr, (int)fake_file.count, fake_file.ptr
+    "\nreading add_two_bytes.asm file:\n%.*s\n\nempty file:\n%.*s",
+    STRING8_FORMAT_UNPACK(add_two_bytes), STRING8_FORMAT_UNPACK(fake_file)
   );
 
   arena_release(arena);
