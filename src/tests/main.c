@@ -4,10 +4,13 @@
 #include "orion/i8085_include.h"
 #include "tests/core_test.h"
 // -----  Definitions
+DIAGNOSTIC_PUSH()
+DIAGNOSTIC_IGNORE_UNUSED_FUNCTIONS()
 #include "core/core_include.c"
 #include "os/os_include.c"
 #include "orion/i8085_include.c"
 #include "tests/core_test.c"
+DIAGNOSTIC_POP()
 
 // ----- Tests
 #include "tests/lexer_tests.h"

@@ -3,9 +3,12 @@
 #include "os/os_include.h"
 #include "orion/i8085_include.h"
 // -----  Definitions
+DIAGNOSTIC_PUSH()
+DIAGNOSTIC_IGNORE_UNUSED_FUNCTIONS()
 #include "core/core_include.c"
 #include "os/os_include.c"
 #include "orion/i8085_include.c"
+DIAGNOSTIC_POP()
 
 #include <stdio.h>
 
