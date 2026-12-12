@@ -70,4 +70,8 @@ INTERNAL void main_thread_entry_point(int argc, char **argv) {
     "\nChecks Passed: %zu/%zu, Tests Passed: %zu/%zu.\n", total_checks_passed, total_checks_count,
     tests_passed, tests_failed + tests_passed
   );
+
+  if (tests_failed) {
+    os_exit(1);
+  }
 }
