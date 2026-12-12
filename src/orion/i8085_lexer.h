@@ -52,47 +52,48 @@ enum {
 };
 
 typedef struct I8085_LexerToken I8085_LexerToken;
-struct I8085_LexerToken {
-  I8085_LexerTokenKind kind;
-  RangeUsize span;
-};
-
 typedef struct I8085_LexerTokenArray I8085_LexerTokenArray;
+typedef struct I8085_LexerTokenNode I8085_LexerTokenNode;
+typedef struct I8085_LexerTokenList I8085_LexerTokenList;
+typedef struct I8085_LexerDiagnostic I8085_LexerDiagnostic;
+typedef struct I8085_LexerDiagnosticList I8085_LexerDiagnosticList;
+typedef struct I8085_LexerParseResult I8085_LexerParseResult;
+
 struct I8085_LexerTokenArray {
   I8085_LexerToken *v;
   usize count;
 };
 
-typedef struct I8085_LexerTokenNode I8085_LexerTokenNode;
-struct I8085_LexerTokenNode {
-  I8085_LexerTokenNode *next;
-  I8085_LexerToken token;
-};
-
-typedef struct I8085_LexerTokenList I8085_LexerTokenList;
-struct I8085_LexerTokenList {
-  I8085_LexerTokenNode *first;
-  usize count;
-};
-
-typedef struct I8085_LexerDiagnostic I8085_LexerDiagnostic;
-struct I8085_LexerDiagnostic {
-  I8085_LexerDiagnostic *next;
-  RangeUsize span;
-  String8 message;
-};
-
-typedef struct I8085_LexerDiagnosticList I8085_LexerDiagnosticList;
 struct I8085_LexerDiagnosticList {
   I8085_LexerDiagnostic *first;
   I8085_LexerDiagnostic *last;
   usize count;
 };
 
-typedef struct I8085_LexerParseResult I8085_LexerParseResult;
 struct I8085_LexerParseResult {
   I8085_LexerTokenArray tokens;
   I8085_LexerDiagnosticList diagnostics;
+};
+
+struct I8085_LexerToken {
+  I8085_LexerTokenKind kind;
+  RangeUsize span;
+};
+
+struct I8085_LexerTokenNode {
+  I8085_LexerTokenNode *next;
+  I8085_LexerToken token;
+};
+
+struct I8085_LexerTokenList {
+  I8085_LexerTokenNode *first;
+  usize count;
+};
+
+struct I8085_LexerDiagnostic {
+  I8085_LexerDiagnostic *next;
+  RangeUsize span;
+  String8 message;
 };
 
 GLOBAL const String8 I8085_LEXER_TOKEN_KIND_STRINGS[] = {
