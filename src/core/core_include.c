@@ -3,3 +3,4 @@
 #include "core_string.c"
 #include "core_hash.c"
 #include "core_command_line.c"
+#include "core_entry_point.c"

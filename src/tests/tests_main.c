@@ -20,7 +20,7 @@ GLOBAL TestSuite ALL_TESTS[] = {
   TEST_SUITE("lexer", LEXER_TESTS),
 };
 
-INTERNAL void main_thread_entry_point(int argc, char **argv) {
+INTERNAL void program_entry_point(String8List args) {
   TestContext test_ctx = { 0 };
   test_ctx.arena       = ARENA_ALLOC();
 

@@ -22,7 +22,7 @@ struct List {
   Node *last;
 };
 
-INTERNAL void main_thread_entry_point(int argc, char **argv) {
+INTERNAL void program_entry_point(String8List args) {
   u64 blah  = MIB(10);
   u32 num   = 5000;
   u64 hash  = HASH64_DATA(&num, sizeof(num));
