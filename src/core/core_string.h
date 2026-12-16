@@ -48,12 +48,15 @@ INTERNAL b32 char_equal_case_insensitive(u8 a, u8 b);
 INTERNAL String8 string8_copy(Arena *arena, String8 string);
 INTERNAL String8 string8_format_v(Arena *arena, const char *format, va_list args);
 INTERNAL String8 string8_format(Arena *arena, const char *format, ...);
+INTERNAL String8 string8_substring(String8 string, RangeUsize range);
+INTERNAL String8 string8_from_c_string(char *string);
+
+INTERNAL usize string8_index_of(String8 string, String8 search);
 
 INTERNAL b32 string8_equal(String8 a, String8 b);
 INTERNAL b32 string8_equal_case_insensitive(String8 a, String8 b);
 INTERNAL b32 string8_contains(String8 string, String8 search);
-
-INTERNAL String8 string8_substring(String8 string, RangeUsize range);
+INTERNAL b32 string8_starts_with(String8 string, String8 prefix);
 
 INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...);
 INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string);

@@ -72,8 +72,8 @@ INTERNAL String8 string8_copy(Arena *arena, String8 string) {
 
 INTERNAL String8 string8_format_v(Arena *arena, const char *format, va_list args) {
   String8 res = { 0 };
-  va_list args_copy;
 
+  va_list args_copy;
   va_copy(args_copy, args);
 
   int space_needed = vsnprintf(NULL, 0, format, args_copy);
@@ -104,15 +104,59 @@ INTERNAL String8 string8_format(Arena *arena, const char *format, ...) {
   return result;
 }
 
+INTERNAL String8 string8_substring(String8 string, RangeUsize range) {
+  String8 res = { 0 };
+
+  if (range.min < range.max && range.max <= string.count) {
+    res.ptr   = &string.ptr[range.min];
+    res.count = RANGE_COUNT(range);
+  }
+
+  return res;
+}
+
+INTERNAL String8 string8_from_c_string(char *string) {
+  String8 res = { 0 };
+  res.ptr     = (u8 *)string;
+  res.count   = strlen(string);
+
+  return res;
+}
+
+INTERNAL usize string8_index_of(String8 string, String8 search) {
+  if (search.count == 0) {
+    return 0;
+  }
+
+  usize index = string.count;
+
+  if (string.count >= search.count) {
+    for (usize i = 0; i <= string.count - search.count; i++) {
+      if (string.ptr[i] != search.ptr[0]) {
+        continue;
+      }
+
+      if (
+        search.count == 1
+        || MEMORY_COMPARE(&string.ptr[i + 1], &search.ptr[1], search.count - 1) == 0
+      ) {
+        index = i;
+        break;
+      }
+    }
+  }
+
+  return index;
+}
+
 INTERNAL b32 string8_equal(String8 a, String8 b) {
   if (a.count != b.count) {
     return 0;
   }
 
   // NOTE: Calling `memcmp` with a NULL pointer is UB, even if the bytes to compare is 0,
-  // so we need to do some kind of null check before
   if (a.count == 0 || b.count == 0) {
-    // Both are empty strings in this case
+    // Both strings can only be empty in this case
     return 1;
   }
 
@@ -137,38 +181,24 @@ INTERNAL b32 string8_equal_case_insensitive(String8 a, String8 b) {
 }
 
 INTERNAL b32 string8_contains(String8 string, String8 search) {
-  // Empty string is always valid
+  // Empty search string is always valid
   if (search.count == 0) {
     return 1;
-  } else if (search.count > string.count) {
+  }
+
+  usize index = string8_index_of(string, search);
+
+  return index < string.count;
+}
+
+INTERNAL b32 string8_starts_with(String8 string, String8 prefix) {
+  if (prefix.count > string.count) {
     return 0;
   }
 
-  b32 found = 0;
+  String8 prefix_substring = string8_substring(string, RANGE(Usize, 0, prefix.count));
 
-  for (usize i = 0; i <= string.count - search.count; i++) {
-    if (string.ptr[i] != search.ptr[0]) {
-      continue;
-    }
-
-    if (MEMORY_COMPARE(&string.ptr[i + 1], &search.ptr[1], search.count - 1) == 0) {
-      found = 1;
-      break;
-    }
-  }
-
-  return found;
-}
-
-INTERNAL String8 string8_substring(String8 string, RangeUsize range) {
-  String8 res = { 0 };
-
-  if (range.min < range.max && range.max <= string.count) {
-    res.ptr   = &string.ptr[range.min];
-    res.count = RANGE_COUNT(range);
-  }
-
-  return res;
+  return string8_equal(prefix_substring, prefix);
 }
 
 INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...) {
@@ -195,9 +225,13 @@ INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string)
 INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator) {
   usize sep_count    = list->node_count ? (list->node_count - 1) * separator.count : 0;
   usize joined_count = list->total_size + sep_count;
+
+  String8 res = { 0 };
   // Add another byte for convenient null termination
-  u8 *buffer    = PUSH_ARRAY_NO_ZERO(arena, u8, joined_count + 1);
-  u8 *write_ptr = buffer;
+  res.ptr   = PUSH_ARRAY_NO_ZERO(arena, u8, joined_count + 1);
+  res.count = joined_count;
+
+  u8 *write_ptr = res.ptr;
 
   for (String8Node *node = list->first; node; node = node->next) {
     if (node->string.count) {
@@ -211,11 +245,7 @@ INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 sepa
     }
   }
 
-  buffer[joined_count] = '\0';
-
-  String8 res = { 0 };
-  res.ptr     = buffer;
-  res.count   = joined_count;
+  res.ptr[res.count] = '\0';
 
   return res;
 }

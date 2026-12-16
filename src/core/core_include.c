@@ -2,3 +2,4 @@
 #include "core_thread_context.c"
 #include "core_string.c"
 #include "core_hash.c"
+#include "core_command_line.c"

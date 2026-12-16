@@ -9,5 +9,6 @@
 #include "core_thread_context.h"
 #include "core_string.h"
 #include "core_hash.h"
+#include "core_command_line.h"
 
 #endif
