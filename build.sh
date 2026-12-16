@@ -4,7 +4,8 @@ set -eu
 # All entry points
 ORION_SOURCE="src/orion/orion_main.c"
 TESTS_SOURCE="src/tests/tests_main.c"
-TARGET_SOURCES=("$ORION_SOURCE" "$TESTS_SOURCE") 
+SCRATCH_SOURCE="src/scratch/scratch_main.c"
+TARGET_SOURCES=("$ORION_SOURCE" "$TESTS_SOURCE" "$SCRATCH_SOURCE") 
 
 # ----- Output
 BUILD_DIR="out"
@@ -41,7 +42,8 @@ while [ $# -gt 0 ]; do
     run)              RUN=true                          ;;
     gcc|clang)        CC="$1"                           ;;
     compdb)           WRITE_COMPDB=true                 ;;
-    test|tests)       SOURCE="$TESTS_SOURCE"; BINARY_NAME="orion_tests" ;;
+    test|tests)       SOURCE="$TESTS_SOURCE";   BINARY_NAME="orion_tests" ;;
+    scratch)          SOURCE="$SCRATCH_SOURCE"; BINARY_NAME="orion_scratch" ;;
     # Pass rest of the flags to program
     --)        shift; PROGRAM_ARGS=("$@"); break ;;
   esac
