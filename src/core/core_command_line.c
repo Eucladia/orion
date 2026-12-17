@@ -90,17 +90,7 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
 
       // For comma-separated values, `--foo=bar,bazz,fizz`
       if (arg_spec->kind == CommandLineArgKind_MultiValue && arg_value.count) {
-        TempArena scratch = SCRATCH_BEGIN(&arena, 1);
-
-        String8List splits = string8_split_by_char(scratch.arena, arg_value, ',');
-
-        for (String8Node *split = splits.first; split; split = split->next) {
-          if (split->string.count) {
-            string8_list_push(arena, &arg_values, split->string);
-          }
-        }
-
-        SCRATCH_END(scratch);
+        arg_values = string8_split_by_char(arena, arg_value, ',', StringSplitFlags_None);
       }
 
       if (arg_values.node_count == 0) {

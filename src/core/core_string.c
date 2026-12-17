@@ -250,7 +250,8 @@ INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 sepa
   return res;
 }
 
-INTERNAL String8List string8_split_by_char(Arena *arena, String8 input, u8 separator) {
+INTERNAL String8List
+string8_split_by_char(Arena *arena, String8 input, u8 separator, StringSplitFlags flags) {
   String8List splits = { 0 };
   usize split_start  = 0;
 
@@ -260,16 +261,21 @@ INTERNAL String8List string8_split_by_char(Arena *arena, String8 input, u8 separ
     if (byte == separator) {
       String8 slice = string8_substring(input, RANGE(Usize, split_start, i));
 
-      string8_list_push(arena, &splits, slice);
+      if (BITSET_HAS_FLAG(flags, StringSplitFlags_KeepEmpties) || slice.count) {
+        string8_list_push(arena, &splits, slice);
+      }
+
       split_start = i + 1;
     }
   }
 
   // Push the last split, if any
-  if (split_start < input.count) {
+  if (input.count) {
     String8 slice = string8_substring(input, RANGE(Usize, split_start, input.count));
 
-    string8_list_push(arena, &splits, slice);
+    if (BITSET_HAS_FLAG(flags, StringSplitFlags_KeepEmpties) || slice.count) {
+      string8_list_push(arena, &splits, slice);
+    }
   }
 
   return splits;

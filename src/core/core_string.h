@@ -24,6 +24,12 @@ struct String8List {
   usize total_size;
 };
 
+typedef u8 StringSplitFlags;
+enum {
+  StringSplitFlags_None        = 0,
+  StringSplitFlags_KeepEmpties = 1 << 0,
+};
+
 #define STRING8_LIT(string)            ((String8)STRING8_LIT_INIT(string))
 #define STRING8_LIT_INIT(string)       { .ptr = (u8 *)(string), .count = sizeof(string "") - 1 }
 #define STRING8_FORMAT_UNPACK(string8) (int)(string8).count, (char *)(string8).ptr
@@ -61,7 +67,8 @@ INTERNAL b32 string8_starts_with(String8 string, String8 prefix);
 INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...);
 INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string);
 INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator);
-INTERNAL String8List string8_split_by_char(Arena *arena, String8 input, u8 separator);
+INTERNAL String8List
+string8_split_by_char(Arena *arena, String8 input, u8 separator, StringSplitFlags flags);
 INTERNAL void string8_list_concat_in_place(String8List *dst, String8List *src);
 
 #endif
