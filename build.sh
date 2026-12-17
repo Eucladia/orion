@@ -42,10 +42,10 @@ WRITE_COMPDB=false
 while [ $# -gt 0 ]; do
   case "$1" in
     --sanitizers|--san) SANITIZERS=true                                    ;;
+    --compdb)             WRITE_COMPDB=true                                  ;;
     release)            RELEASE=true; BUILD_MODE="RELEASE"                 ;;
     run)                RUN=true                                           ;;
     gcc|clang)          CC="$1"                                            ;;
-    compdb)             WRITE_COMPDB=true                                  ;;
     test|tests)         SOURCE="$TESTS_SOURCE";   BINARY_NAME="orion_tests";   TARGET_NAME="TESTS"   ;;
     scratch)            SOURCE="$SCRATCH_SOURCE"; BINARY_NAME="orion_scratch"; TARGET_NAME="SCRATCH" ;;
     # Pass rest of the flags to program
