@@ -12,8 +12,6 @@ BUILD_DIR="out"
 SOURCE="$ORION_SOURCE"
 BINARY_NAME="orion"
 OUTPUT_PATH=
-BUILD_MODE="DEBUG"
-TARGET_NAME="ORION"
 
 # ----- Compiler stuff
 CC="clang"
@@ -38,12 +36,17 @@ SANITIZERS=false
 # Automate generating the compile_commands.json file for the LSP
 WRITE_COMPDB=false
 
+# ----- Build message info
+BUILD_MODE="DEBUG"
+TARGET_NAME="ORION"
+SAN_TAG=""
+
 # ----- Collect args
 while [ $# -gt 0 ]; do
   case "$1" in
-    --sanitizers|--san) SANITIZERS=true                                    ;;
-    --compdb)             WRITE_COMPDB=true                                  ;;
-    release)            RELEASE=true; BUILD_MODE="RELEASE"                 ;;
+    --sanitizers|--san) SANITIZERS=true; SAN_TAG="[SANITIZED]"             ;;
+    --compdb)           WRITE_COMPDB=true                                  ;;
+    release)            RELEASE=true;    BUILD_MODE="RELEASE"              ;;
     run)                RUN=true                                           ;;
     gcc|clang)          CC="$1"                                            ;;
     test|tests)         SOURCE="$TESTS_SOURCE";   BINARY_NAME="orion_tests";   TARGET_NAME="TESTS"   ;;
@@ -92,7 +95,7 @@ fi
 # ----- Output and run
 mkdir -p "$BUILD_DIR"
 
-TIMEFORMAT=$'\n'"[BUILD][$BUILD_MODE][$TARGET_NAME]: Compiled in %3Rs."$'\n'
+TIMEFORMAT=$'\n'"[BUILD]$SAN_TAG[$BUILD_MODE][$TARGET_NAME]: Compiled in %3Rs."$'\n'
 time  "$CC" "${CC_COMMON[@]}" "${FLAGS[@]}" -o "$OUTPUT_PATH" "$SOURCE"
 
 if $RUN; then
