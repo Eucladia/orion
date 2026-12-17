@@ -61,7 +61,7 @@ INTERNAL b32 string8_starts_with(String8 string, String8 prefix);
 INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...);
 INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string);
 INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator);
-INTERNAL String8List string8_split(Arena *arena, String8 input, u8 separator);
+INTERNAL String8List string8_split_by_char(Arena *arena, String8 input, u8 separator);
 INTERNAL void string8_list_concat_in_place(String8List *dst, String8List *src);
 
 #endif

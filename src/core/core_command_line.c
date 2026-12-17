@@ -92,7 +92,7 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
       if (arg_spec->kind == CommandLineArgKind_MultiValue && arg_value.count) {
         TempArena scratch = SCRATCH_BEGIN(&arena, 1);
 
-        String8List splits = string8_split(scratch.arena, arg_value, ',');
+        String8List splits = string8_split_by_char(scratch.arena, arg_value, ',');
 
         for (String8Node *split = splits.first; split; split = split->next) {
           if (split->string.count) {

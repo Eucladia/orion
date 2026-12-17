@@ -250,7 +250,7 @@ INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 sepa
   return res;
 }
 
-INTERNAL String8List string8_split(Arena *arena, String8 input, u8 separator) {
+INTERNAL String8List string8_split_by_char(Arena *arena, String8 input, u8 separator) {
   String8List splits = { 0 };
   usize split_start  = 0;
 
