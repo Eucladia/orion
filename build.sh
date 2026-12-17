@@ -12,18 +12,16 @@ BUILD_DIR="out"
 SOURCE="$ORION_SOURCE"
 BINARY_NAME="orion"
 OUTPUT_PATH=
+BUILD_MODE="DEBUG"
+TARGET_NAME="ORION"
 
 # ----- Compiler stuff
 CC="clang"
 CC_COMMON=(-std=c99 -Isrc/ -Wall -Wpedantic -Wno-initializer-overrides -fno-omit-frame-pointer)
 RELEASE_FLAGS=(-O2 -DBUILD_DEBUG=0 -gline-tables-only)
-DEBUG_FLAGS=(-O0 -DBUILD_DEBUG=1 -g -fsanitize=address,undefined)
+DEBUG_FLAGS=(-O0 -DBUILD_DEBUG=1 -g)
 FLAGS=()
 PROGRAM_ARGS=()
-
-# ----- Info
-BUILD_MODE="DEBUG"
-TARGET_NAME="ORION"
 
 BUILD_GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || true)
 
@@ -34,6 +32,7 @@ fi
 # ----- Build config
 RUN=false
 RELEASE=false
+SANITIZERS=false
 
 # ----- Misc
 # Automate generating the compile_commands.json file for the LSP
@@ -42,18 +41,25 @@ WRITE_COMPDB=false
 # ----- Collect args
 while [ $# -gt 0 ]; do
   case "$1" in
-    release)      RELEASE=true; BUILD_MODE="RELEASE"   ;;
-    run)          RUN=true                             ;;
-    gcc|clang)    CC="$1"                              ;;
-    compdb)       WRITE_COMPDB=true                    ;;
-    test|tests)   SOURCE="$TESTS_SOURCE";   BINARY_NAME="orion_tests";   TARGET_NAME="TESTS"   ;;
-    scratch)      SOURCE="$SCRATCH_SOURCE"; BINARY_NAME="orion_scratch"; TARGET_NAME="SCRATCH" ;;
+    --sanitizers|--san) SANITIZERS=true                                    ;;
+    release)            RELEASE=true; BUILD_MODE="RELEASE"                 ;;
+    run)                RUN=true                                           ;;
+    gcc|clang)          CC="$1"                                            ;;
+    compdb)             WRITE_COMPDB=true                                  ;;
+    test|tests)         SOURCE="$TESTS_SOURCE";   BINARY_NAME="orion_tests";   TARGET_NAME="TESTS"   ;;
+    scratch)            SOURCE="$SCRATCH_SOURCE"; BINARY_NAME="orion_scratch"; TARGET_NAME="SCRATCH" ;;
     # Pass rest of the flags to program
     --)        shift; PROGRAM_ARGS=("$@"); break ;;
   esac
 
   shift
 done
+
+if $RELEASE; then
+  DEBUG_FLAGS+=("-fsanitize=address,undefined")
+else
+  RELEASE_FLAGS+=("-fsanitize=address,undefined")
+fi
 
 if $RELEASE; then
   FLAGS=("${RELEASE_FLAGS[@]}")
