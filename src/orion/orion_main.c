@@ -50,7 +50,7 @@ INTERNAL void program_entry_point(String8List args) {
   Arena *arena = ARENA_ALLOC();
 
   String8 add_two_bytes
-    = os_file_read_from_path(arena, STRING8_LIT("./test_files/add_two_bytes.asm"));
+    = os_file_read_from_path(arena, STRING8_LIT("./src/tests/files/add_two_bytes.asm"));
   String8 fake_file = os_file_read_from_path(arena, STRING8_LIT(""));
 
   printf(

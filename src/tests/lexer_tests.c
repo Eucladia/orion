@@ -111,7 +111,7 @@ TEST_DEF(lexer_strings, t) {
 TEST_DEF(lexer_test_files, t) {
   // Adds two bytes
   {
-    String8 file = STRING8_LIT("./test_files/add_two_bytes.asm");
+    String8 file = STRING8_LIT("./src/tests/files/add_two_bytes.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -140,7 +140,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Even numbers in array
   {
-    String8 file = STRING8_LIT("./test_files/even_numbers_in_array.asm");
+    String8 file = STRING8_LIT("./src/tests/files/even_numbers_in_array.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -203,7 +203,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Max array value
   {
-    String8 file = STRING8_LIT("./test_files/max_array_value.asm");
+    String8 file = STRING8_LIT("./src/tests/files/max_array_value.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -240,7 +240,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Min number in N array
   {
-    String8 file = STRING8_LIT("./test_files/min_num_in_n_array.asm");
+    String8 file = STRING8_LIT("./src/tests/files/min_num_in_n_array.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -294,7 +294,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Number of zeros in byte
   {
-    String8 file = STRING8_LIT("./test_files/num_zeros_in_byte.asm");
+    String8 file = STRING8_LIT("./src/tests/files/num_zeros_in_byte.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -345,7 +345,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Occurrences of number
   {
-    String8 file = STRING8_LIT("./test_files/occurrences_of_num.asm");
+    String8 file = STRING8_LIT("./src/tests/files/occurrences_of_num.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -437,7 +437,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Ones complement
   {
-    String8 file = STRING8_LIT("./test_files/ones_complement.asm");
+    String8 file = STRING8_LIT("./src/tests/files/ones_complement.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -458,7 +458,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Positive or negative
   {
-    String8 file = STRING8_LIT("./test_files/pos_or_neg.asm");
+    String8 file = STRING8_LIT("./src/tests/files/pos_or_neg.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -523,7 +523,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Sum of array
   {
-    String8 file = STRING8_LIT("./test_files/sum_of_array.asm");
+    String8 file = STRING8_LIT("./src/tests/files/sum_of_array.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -627,7 +627,7 @@ TEST_DEF(lexer_test_files, t) {
   }
   // Twos complement
   {
-    String8 file = STRING8_LIT("./test_files/twos_complement.asm");
+    String8 file = STRING8_LIT("./src/tests/files/twos_complement.asm");
     String8 src  = os_file_read_from_path(t->arena, file);
     EXPECT_TRUE(t, src.count > 0);
     I8085_LexerParseResult res    = i8085_lexer_parse_from_string8(t->arena, src);
@@ -659,7 +659,8 @@ TEST_DEF(lexer_empty_input, t) {
 }
 
 TEST_DEF(lexer_lossless, t) {
-  String8 src = os_file_read_from_path(t->arena, STRING8_LIT("./test_files/add_two_bytes.asm"));
+  String8 src
+    = os_file_read_from_path(t->arena, STRING8_LIT("./src/tests/files/add_two_bytes.asm"));
   EXPECT_TRUE(t, src.count > 0);
   I8085_LexerParseResult res       = i8085_lexer_parse_from_string8(t->arena, src);
   String8List reconstructed_chunks = { 0 };
