@@ -37,7 +37,8 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
 
     usize eq_index = string8_index_of(arg_string, STRING8_LIT("="));
 
-    // Allow option values as `--foo bar`, `--foo=bar`, and `foo=bar`
+    // Allow option values as `--foo bar`, `--foo=bar`, and `foo=bar`, otherwise
+    // parse it as an input
     if (!arg_is_option && eq_index >= arg_string.count) {
       string8_list_push(arena, &cmd_line.inputs, arg_string);
       continue;
@@ -62,9 +63,13 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
     }
 
     // ----- Argument value extraction
-    String8 arg_value = { 0 };
+    b32 arg_value_required = arg_spec->kind == CommandLineArgKind_SingleValue
+      || arg_spec->kind == CommandLineArgKind_MultiValue;
+    String8List arg_values = { 0 };
 
-    if (arg_spec->value_required) {
+    if (arg_value_required) {
+      String8 arg_value = { 0 };
+
       // For `--foo=bar`
       if (eq_index + 1 < arg_string.count) {
         arg_value = string8_substring(arg_string, RANGE(Usize, eq_index + 1, arg_string.count));
@@ -79,7 +84,26 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
         }
       }
 
-      if (arg_value.count == 0) {
+      if (arg_spec->kind == CommandLineArgKind_SingleValue && arg_value.count) {
+        string8_list_push(arena, &arg_values, arg_value);
+      }
+
+      // For comma-separated values, `--foo=bar,bazz,fizz`
+      if (arg_spec->kind == CommandLineArgKind_MultiValue && arg_value.count) {
+        TempArena scratch = SCRATCH_BEGIN(&arena, 1);
+
+        String8List splits = string8_split(scratch.arena, arg_value, ',');
+
+        for (String8Node *split = splits.first; split; split = split->next) {
+          if (split->string.count) {
+            string8_list_push(arena, &arg_values, split->string);
+          }
+        }
+
+        SCRATCH_END(scratch);
+      }
+
+      if (arg_values.node_count == 0) {
         string8_list_push(arena, &cmd_line.ignored, arg_string);
         continue;
       }
@@ -104,8 +128,8 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
       SLL_QUEUE_PUSH_N(slot->first, slot->last, found_slot_arg, hash_next);
     }
 
-    if (arg_spec->value_required) {
-      string8_list_push(arena, &found_slot_arg->values, arg_value);
+    if (arg_value_required) {
+      string8_list_concat_in_place(&found_slot_arg->values, &arg_values);
     }
   }
 

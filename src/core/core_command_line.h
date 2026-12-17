@@ -24,11 +24,19 @@ struct CommandLineArg {
   String8List values;
 };
 
+typedef u8 CommandLineArgKind;
+enum {
+  CommandLineArgKind_Null = 0,
+  CommandLineArgKind_Flag,
+  CommandLineArgKind_SingleValue,
+  CommandLineArgKind_MultiValue,
+};
+
 typedef struct CommandLineArgSpec CommandLineArgSpec;
 
 struct CommandLineArgSpec {
   String8 name;
-  b32 value_required;
+  CommandLineArgKind kind;
 };
 
 INTERNAL CommandLine command_line_parse_from_string8_list(

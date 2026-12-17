@@ -249,3 +249,46 @@ INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 sepa
 
   return res;
 }
+
+INTERNAL String8List string8_split(Arena *arena, String8 input, u8 separator) {
+  String8List splits = { 0 };
+  usize split_start  = 0;
+
+  for (usize i = 0; i < input.count; i++) {
+    u8 byte = input.ptr[i];
+
+    if (byte == separator) {
+      String8 slice = string8_substring(input, RANGE(Usize, split_start, i));
+
+      string8_list_push(arena, &splits, slice);
+      split_start = i + 1;
+    }
+  }
+
+  // Push the last split, if any
+  if (split_start < input.count) {
+    String8 slice = string8_substring(input, RANGE(Usize, split_start, input.count));
+
+    string8_list_push(arena, &splits, slice);
+  }
+
+  return splits;
+}
+
+INTERNAL void string8_list_concat_in_place(String8List *dst, String8List *src) {
+  if (src->first) {
+    if (dst->first) {
+      dst->last->next = src->first;
+    } else {
+      dst->first = src->first;
+    }
+
+    dst->last = src->last;
+
+    dst->node_count += src->node_count;
+    dst->total_size += src->total_size;
+  }
+
+  // Zero out the source
+  *src = (String8List){ 0 };
+}
