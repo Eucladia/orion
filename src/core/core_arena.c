@@ -176,9 +176,10 @@ INTERNAL void arena_release(Arena *arena) {
 }
 
 INTERNAL TempArena temp_begin(Arena *arena) {
-  u64 position = arena_position(arena);
+  u64 position   = arena_position(arena);
+  TempArena temp = (TempArena){ .arena = arena, .position = position };
 
-  return (TempArena){ .arena = arena, .position = position };
+  return temp;
 }
 
 INTERNAL void temp_end(TempArena temp) {
