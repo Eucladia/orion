@@ -21,6 +21,10 @@ DEBUG_FLAGS=(-O0 -DBUILD_DEBUG=1 -g -fsanitize=address,undefined)
 FLAGS=()
 PROGRAM_ARGS=()
 
+# ----- Info
+BUILD_MODE="DEBUG"
+TARGET_NAME="ORION"
+
 BUILD_GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || true)
 
 if [ -n "$BUILD_GIT_HASH" ]; then
@@ -38,12 +42,12 @@ WRITE_COMPDB=false
 # ----- Collect args
 while [ $# -gt 0 ]; do
   case "$1" in
-    release)          RELEASE=true                      ;;
-    run)              RUN=true                          ;;
-    gcc|clang)        CC="$1"                           ;;
-    compdb)           WRITE_COMPDB=true                 ;;
-    test|tests)       SOURCE="$TESTS_SOURCE";   BINARY_NAME="orion_tests" ;;
-    scratch)          SOURCE="$SCRATCH_SOURCE"; BINARY_NAME="orion_scratch" ;;
+    release)      RELEASE=true; BUILD_MODE="RELEASE"   ;;
+    run)          RUN=true                             ;;
+    gcc|clang)    CC="$1"                              ;;
+    compdb)       WRITE_COMPDB=true                    ;;
+    test|tests)   SOURCE="$TESTS_SOURCE";   BINARY_NAME="orion_tests";   TARGET_NAME="TESTS"   ;;
+    scratch)      SOURCE="$SCRATCH_SOURCE"; BINARY_NAME="orion_scratch"; TARGET_NAME="SCRATCH" ;;
     # Pass rest of the flags to program
     --)        shift; PROGRAM_ARGS=("$@"); break ;;
   esac
@@ -76,13 +80,13 @@ if $WRITE_COMPDB; then
     printf '\n]\n'
   } > compile_commands.json
 
-  printf "[BUILD] [LSP]: Wrote compile_commands.json file.\n\n"
+  printf "[BUILD][LSP]: Wrote compile_commands.json file.\n\n"
 fi
 
 # ----- Output and run
 mkdir -p "$BUILD_DIR"
 
-TIMEFORMAT=$'\n[BUILD]: Compiled in %3Rs.\n'
+TIMEFORMAT=$'\n'"[BUILD][$BUILD_MODE][$TARGET_NAME]: Compiled in %3Rs."$'\n'
 time  "$CC" "${CC_COMMON[@]}" "${FLAGS[@]}" -o "$OUTPUT_PATH" "$SOURCE"
 
 if $RUN; then
