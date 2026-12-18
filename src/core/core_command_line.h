@@ -33,11 +33,12 @@ enum {
 };
 
 typedef struct CommandLineArgSpec CommandLineArgSpec;
-
 struct CommandLineArgSpec {
   String8 name;
   CommandLineArgKind kind;
 };
+
+#define COMMAND_LINE_SPEC_OPT(s, k) { STRING8_LIT_INIT(s), CONCAT_TOKENS(CommandLineArgKind_, k) }
 
 INTERNAL CommandLine command_line_parse_from_string8_list(
   Arena *arena, String8List args, CommandLineArgSpec *args_spec, usize args_spec_count
