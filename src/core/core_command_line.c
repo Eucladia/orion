@@ -116,6 +116,7 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
       found_slot_arg->hash     = hash;
       found_slot_arg->arg_name = arg_spec->name;
       SLL_QUEUE_PUSH_N(slot->first, slot->last, found_slot_arg, hash_next);
+      cmd_line.parsed_options_count++;
     }
 
     if (arg_value_required) {

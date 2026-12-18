@@ -17,6 +17,7 @@ TEST_DEF(command_line_option_basic_parsing, t) {
 
   EXPECT_TRUE(t, cmd_line.ignored.node_count == 0);
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
+  EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
   String8 foo_opt = command_line_option_string(&cmd_line, STRING8_LIT("foo"));
 
@@ -51,6 +52,7 @@ TEST_DEF(command_line_option_value_parsing, t) {
 
     EXPECT_TRUE(t, cmd_line.ignored.node_count == 0);
     EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
+    EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
     String8 out_opt = command_line_option_string(&cmd_line, STRING8_LIT("out"));
 
@@ -78,6 +80,7 @@ TEST_DEF(command_line_option_value_parsing, t) {
 
     EXPECT_TRUE(t, cmd_line.ignored.node_count == 0);
     EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
+    EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
     String8 out_opt = command_line_option_string(&cmd_line, STRING8_LIT("out"));
 
@@ -113,6 +116,7 @@ TEST_DEF(command_line_flag_option_positional, t) {
 
   EXPECT_TRUE(t, cmd_line.ignored.node_count == 0);
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 2);
+  EXPECT_TRUE(t, cmd_line.parsed_options_count == 3);
 
   String8 verbose_opt = command_line_option_string(&cmd_line, STRING8_LIT("verbose"));
   String8 out_opt     = command_line_option_string(&cmd_line, STRING8_LIT("out"));
@@ -148,6 +152,7 @@ TEST_DEF(command_line_input_arg_separator, t) {
 
   EXPECT_TRUE(t, cmd_line.ignored.node_count == 0);
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 3);
+  EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
   String8 verbose_opt = command_line_option_string(&cmd_line, STRING8_LIT("verbose"));
 
@@ -181,6 +186,7 @@ TEST_DEF(command_line_unknown_args, t) {
 
   EXPECT_TRUE(t, cmd_line.ignored.node_count == 3);
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
+  EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
   EXPECT_TRUE(t, !command_line_has_option(&cmd_line, STRING8_LIT("typo")));
   EXPECT_TRUE(t, !command_line_has_option(&cmd_line, STRING8_LIT("out")));
@@ -206,6 +212,8 @@ TEST_DEF(command_line_empty, t) {
 
   EXPECT_TRUE(t, cmd_line.ignored.node_count == 0);
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
+  EXPECT_TRUE(t, cmd_line.parsed_options_count == 0);
+
   EXPECT_TRUE(t, !command_line_has_option(&cmd_line, STRING8_LIT("values")));
 }
 

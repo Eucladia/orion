@@ -10,6 +10,7 @@ struct CommandLine {
   usize slot_count;
   String8List inputs;
   String8List ignored;
+  usize parsed_options_count;
 };
 
 struct CommandLineArgSlot {
