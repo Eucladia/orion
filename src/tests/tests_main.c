@@ -35,19 +35,16 @@ INTERNAL void program_entry_point(String8List args) {
 
   // Print ignored options
   if (cmd_line.ignored.node_count) {
-    TempArena temp             = temp_begin(arena);
-    String8List ignored_inputs = { 0 };
+    TempArena temp = temp_begin(arena);
 
-    // TODO: Add per-element prefix/suffix strings to string8_join?
-    for (String8Node *node = cmd_line.ignored.first; node; node = node->next) {
-      string8_list_pushf(
-        temp.arena, &ignored_inputs, "`%.*s`", STRING8_FORMAT_UNPACK(node->string)
-      );
-    }
+    StringJoinParams join_opts = { 0 };
+    join_opts.per_node_prefix  = STRING8_LIT("`");
+    join_opts.separator        = STRING8_LIT(", ");
+    join_opts.per_node_suffix  = STRING8_LIT("`");
 
-    String8 joined = string8_list_join(temp.arena, &ignored_inputs, STRING8_LIT(", "));
+    String8 ignored_vals = string8_list_join_ex(temp.arena, &cmd_line.ignored, join_opts);
 
-    printf("Ignored the following invalid inputs: %.*s.\n\n", STRING8_FORMAT_UNPACK(joined));
+    printf("Ignored the following invalid inputs: %.*s.\n\n", STRING8_FORMAT_UNPACK(ignored_vals));
 
     temp_end(temp);
   }

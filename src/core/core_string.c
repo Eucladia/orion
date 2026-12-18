@@ -227,8 +227,22 @@ INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string)
 }
 
 INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator) {
-  usize sep_count    = list->node_count ? (list->node_count - 1) * separator.count : 0;
-  usize joined_count = list->total_size + sep_count;
+  StringJoinParams join_opts = { .separator = separator };
+  String8 res                = string8_list_join_ex(arena, list, join_opts);
+
+  return res;
+}
+
+INTERNAL String8
+string8_list_join_ex(Arena *arena, String8List *list, StringJoinParams join_params) {
+  usize pre_count = join_params.per_node_prefix.count;
+  usize suf_count = join_params.per_node_suffix.count;
+  usize sep_count = join_params.separator.count;
+
+  usize pre_space_needed = pre_count * list->node_count;
+  usize suf_space_needed = suf_count * list->node_count;
+  usize sep_space_needed = list->node_count ? (list->node_count - 1) * sep_count : 0;
+  usize joined_count = pre_space_needed + list->total_size + sep_space_needed + suf_space_needed;
 
   String8 res = { 0 };
   // Add another byte for convenient null termination
@@ -238,14 +252,24 @@ INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 sepa
   u8 *write_ptr = res.ptr;
 
   for (String8Node *node = list->first; node; node = node->next) {
+    if (pre_count) {
+      MEMORY_COPY(write_ptr, join_params.per_node_prefix.ptr, pre_count);
+      write_ptr += pre_count;
+    }
+
     if (node->string.count) {
       MEMORY_COPY(write_ptr, node->string.ptr, node->string.count);
       write_ptr += node->string.count;
     }
 
-    if (separator.count && node->next) {
-      MEMORY_COPY(write_ptr, separator.ptr, separator.count);
-      write_ptr += separator.count;
+    if (suf_count) {
+      MEMORY_COPY(write_ptr, join_params.per_node_suffix.ptr, suf_count);
+      write_ptr += suf_count;
+    }
+
+    if (sep_count && node->next) {
+      MEMORY_COPY(write_ptr, join_params.separator.ptr, sep_count);
+      write_ptr += sep_count;
     }
   }
 

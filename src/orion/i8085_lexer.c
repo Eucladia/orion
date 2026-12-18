@@ -230,10 +230,8 @@ INTERNAL void i8085_lexer_token_list_push(
   usize span_end
 ) {
   I8085_LexerTokenNode *node = PUSH_STRUCT(arena, I8085_LexerTokenNode);
-  I8085_LexerToken token     = { 0 };
+  I8085_LexerToken token     = { .kind = token_kind, .span = RANGE(Usize, span_start, span_end) };
 
-  token.kind  = token_kind;
-  token.span  = RANGE(Usize, span_start, span_end);
   node->token = token;
 
   SLL_STACK_PUSH(tokens->first, node);

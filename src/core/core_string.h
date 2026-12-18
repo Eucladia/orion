@@ -5,23 +5,31 @@
 typedef struct String8 Pod;
 
 typedef struct String8 String8;
+typedef struct String8Node String8Node;
+typedef struct String8List String8List;
+
 struct String8 {
   u8 *ptr;
   usize count;
 };
 
-typedef struct String8Node String8Node;
-struct String8Node {
-  String8Node *next;
-  String8 string;
-};
-
-typedef struct String8List String8List;
 struct String8List {
   String8Node *first;
   String8Node *last;
   usize node_count;
   usize total_size;
+};
+
+struct String8Node {
+  String8Node *next;
+  String8 string;
+};
+
+typedef struct StringJoinParams StringJoinParams;
+struct StringJoinParams {
+  String8 per_node_prefix;
+  String8 separator;
+  String8 per_node_suffix;
 };
 
 typedef u8 StringSplitFlags;
@@ -77,7 +85,11 @@ INTERNAL b32 string8_starts_with(String8 string, String8 prefix);
 INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...);
 INTERNAL void string8_list_push_node(String8List *list, String8Node *node);
 INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string);
+
 INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator);
+INTERNAL String8
+string8_list_join_ex(Arena *arena, String8List *list, StringJoinParams join_params);
+
 INTERNAL String8List
 string8_split_by_char(Arena *arena, String8 input, u8 separator, StringSplitFlags flags);
 INTERNAL void string8_list_concat_in_place(String8List *dst, String8List *src);
