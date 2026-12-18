@@ -59,15 +59,13 @@ while [ $# -gt 0 ]; do
 done
 
 if $RELEASE; then
-  DEBUG_FLAGS+=("-fsanitize=address,undefined")
-else
-  RELEASE_FLAGS+=("-fsanitize=address,undefined")
-fi
-
-if $RELEASE; then
   FLAGS=("${RELEASE_FLAGS[@]}")
 else
   FLAGS=("${DEBUG_FLAGS[@]}")
+fi
+
+if $SANITIZERS; then
+  FLAGS+=("-fsanitize=address,undefined")
 fi
 
 OUTPUT_PATH="$BUILD_DIR/$BINARY_NAME"
