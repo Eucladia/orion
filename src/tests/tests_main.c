@@ -126,6 +126,9 @@ INTERNAL void program_entry_point(String8List args) {
 
       temp_end(temp);
     }
+
+    // Newline to make it easier to visually disambiguate test suites
+    printf("\n");
   }
 
   printf(
