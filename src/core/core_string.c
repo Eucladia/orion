@@ -212,14 +212,18 @@ INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fm
   string8_list_push(arena, list, string);
 }
 
+INTERNAL void string8_list_push_node(String8List *list, String8Node *node) {
+  SLL_QUEUE_PUSH(list->first, list->last, node);
+
+  list->node_count++;
+  list->total_size += node->string.count;
+}
+
 INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string) {
   String8Node *node = PUSH_STRUCT_NO_ZERO(arena, String8Node);
   node->string      = string;
 
-  SLL_QUEUE_PUSH(list->first, list->last, node);
-
-  list->node_count++;
-  list->total_size += string.count;
+  string8_list_push_node(list, node);
 }
 
 INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator) {
@@ -297,4 +301,40 @@ INTERNAL void string8_list_concat_in_place(String8List *dst, String8List *src) {
 
   // Zero out the source
   *src = (String8List){ 0 };
+}
+
+INTERNAL String8List
+string8_list_from_string8_array(Arena *arena, String8 *strings, usize strings_count) {
+  String8List res = { 0 };
+
+  if (strings_count) {
+    String8Node *nodes = PUSH_ARRAY_NO_ZERO(arena, String8Node, strings_count);
+
+    for (usize i = 0; i < strings_count; i++) {
+      String8Node *node = &nodes[i];
+      node->string      = strings[i];
+
+      string8_list_push_node(&res, node);
+    }
+  }
+
+  return res;
+}
+
+INTERNAL String8List
+string8_list_from_c_string_array(Arena *arena, char **strings, usize strings_count) {
+  String8List res = { 0 };
+
+  if (strings_count) {
+    String8Node *nodes = PUSH_ARRAY_NO_ZERO(arena, String8Node, strings_count);
+
+    for (usize i = 0; i < strings_count; i++) {
+      String8Node *node = &nodes[i];
+      node->string      = string8_from_c_string(strings[i]);
+
+      string8_list_push_node(&res, node);
+    }
+  }
+
+  return res;
 }

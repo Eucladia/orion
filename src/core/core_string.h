@@ -34,6 +34,14 @@ enum {
 #define STRING8_LIT_INIT(string)       { .ptr = (u8 *)(string), .count = sizeof(string "") - 1 }
 #define STRING8_FORMAT_UNPACK(string8) (int)(string8).count, (char *)(string8).ptr
 
+#define STRING8_LIST_FROM_STRS(arena, ...)                                         \
+  string8_list_from_string8_array(                                                 \
+    (arena), (String8[]){ __VA_ARGS__ }, ARRAY_COUNT(((String8[]){ __VA_ARGS__ })) \
+  )
+#define STRING8_LIST_FROM_C_STRS(arena, ...)                                     \
+  string8_list_from_c_string_array(                                              \
+    (arena), (char *[]){ __VA_ARGS__ }, ARRAY_COUNT(((char *[]){ __VA_ARGS__ })) \
+  )
 // ----- Character functions
 
 INTERNAL b32 char_is_ascii(u8 character);
@@ -64,11 +72,18 @@ INTERNAL b32 string8_equal_case_insensitive(String8 a, String8 b);
 INTERNAL b32 string8_contains(String8 string, String8 search);
 INTERNAL b32 string8_starts_with(String8 string, String8 prefix);
 
+// ----- String8List functions
+
 INTERNAL void string8_list_pushf(Arena *arena, String8List *list, const char *fmt, ...);
+INTERNAL void string8_list_push_node(String8List *list, String8Node *node);
 INTERNAL void string8_list_push(Arena *arena, String8List *list, String8 string);
 INTERNAL String8 string8_list_join(Arena *arena, String8List *list, String8 separator);
 INTERNAL String8List
 string8_split_by_char(Arena *arena, String8 input, u8 separator, StringSplitFlags flags);
 INTERNAL void string8_list_concat_in_place(String8List *dst, String8List *src);
+INTERNAL String8List
+string8_list_from_string8_array(Arena *arena, String8 *strings, usize strings_count);
+INTERNAL String8List
+string8_list_from_c_string_array(Arena *arena, char **strings, usize strings_count);
 
 #endif

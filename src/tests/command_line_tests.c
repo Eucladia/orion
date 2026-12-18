@@ -1,14 +1,7 @@
 TEST_DEF(command_line_option_basic_parsing, t) {
-  String8List args = { 0 };
-  string8_list_push(t->arena, &args, STRING8_LIT("--foo=a"));
-  string8_list_push(t->arena, &args, STRING8_LIT("-foo=b"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--FOO=c"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--foo"));
-  string8_list_push(t->arena, &args, STRING8_LIT("d"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--foo="));
-  string8_list_push(t->arena, &args, STRING8_LIT("e"));
-  string8_list_push(t->arena, &args, STRING8_LIT("foo=f"));
-
+  String8List args = STRING8_LIST_FROM_C_STRS(
+    t->arena, "--foo=a", "-foo=b", "--FOO=c", "--foo", "d", "--foo=", "e", "foo=f"
+  );
   CommandLineArgSpec spec[] = {
     COMMAND_LINE_SPEC_OPT("foo", SingleValue),
   };
@@ -26,13 +19,7 @@ TEST_DEF(command_line_option_basic_parsing, t) {
   EXPECT_EQ_STRING8(t, foo_opt, STRING8_LIT("f"));
 
   String8List got_vals = command_line_option_string8_list(&cmd_line, STRING8_LIT("foo"));
-  String8List exp_vals = { 0 };
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("a"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("b"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("c"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("d"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("e"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("f"));
+  String8List exp_vals = STRING8_LIST_FROM_C_STRS(t->arena, "a", "b", "c", "d", "e", "f");
 
   EXPECT_EQ_STRING8_LIST(t, got_vals, exp_vals);
 }
@@ -40,10 +27,7 @@ TEST_DEF(command_line_option_basic_parsing, t) {
 TEST_DEF(command_line_option_value_parsing, t) {
   // ----- Single-value parsing
   {
-    String8List args = { 0 };
-    string8_list_push(t->arena, &args, STRING8_LIT("--out"));
-    string8_list_push(t->arena, &args, STRING8_LIT("a.bin,b.bin"));
-
+    String8List args          = STRING8_LIST_FROM_C_STRS(t->arena, "--out", "a.bin,b.bin");
     CommandLineArgSpec spec[] = {
       COMMAND_LINE_SPEC_OPT("out", SingleValue),
     };
@@ -60,18 +44,13 @@ TEST_DEF(command_line_option_value_parsing, t) {
     EXPECT_EQ_STRING8(t, out_opt, STRING8_LIT("a.bin,b.bin"));
 
     String8List got_vals = command_line_option_string8_list(&cmd_line, STRING8_LIT("out"));
-    String8List exp_vals = { 0 };
-    string8_list_push(t->arena, &exp_vals, STRING8_LIT("a.bin,b.bin"));
+    String8List exp_vals = STRING8_LIST_FROM_C_STRS(t->arena, "a.bin,b.bin");
 
     EXPECT_EQ_STRING8_LIST(t, got_vals, exp_vals);
   }
   // ----- Multi-value parsing
   {
-    String8List args = { 0 };
-    string8_list_push(t->arena, &args, STRING8_LIT("--out"));
-    string8_list_push(t->arena, &args, STRING8_LIT("a.bin,,b.bin,"));
-    string8_list_push(t->arena, &args, STRING8_LIT("--out=c.bin"));
-
+    String8List args = STRING8_LIST_FROM_C_STRS(t->arena, "--out", "a.bin,,b.bin,", "--out=c.bin");
     CommandLineArgSpec spec[] = {
       COMMAND_LINE_SPEC_OPT("out", MultiValue),
     };
@@ -88,24 +67,16 @@ TEST_DEF(command_line_option_value_parsing, t) {
     EXPECT_EQ_STRING8(t, out_opt, STRING8_LIT("c.bin"));
 
     String8List got_vals = command_line_option_string8_list(&cmd_line, STRING8_LIT("out"));
-    String8List exp_vals = { 0 };
-    string8_list_push(t->arena, &exp_vals, STRING8_LIT("a.bin"));
-    string8_list_push(t->arena, &exp_vals, STRING8_LIT("b.bin"));
-    string8_list_push(t->arena, &exp_vals, STRING8_LIT("c.bin"));
+    String8List exp_vals = STRING8_LIST_FROM_C_STRS(t->arena, "a.bin", "b.bin", "c.bin");
 
     EXPECT_EQ_STRING8_LIST(t, got_vals, exp_vals);
   }
 }
 
 TEST_DEF(command_line_flag_option_positional, t) {
-  String8List args = { 0 };
-  string8_list_push(t->arena, &args, STRING8_LIT("--verbose"));
-  string8_list_push(t->arena, &args, STRING8_LIT("a.asm"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--out"));
-  string8_list_push(t->arena, &args, STRING8_LIT("out.bin"));
-  string8_list_push(t->arena, &args, STRING8_LIT("b.asm"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--help=me"));
-
+  String8List args = STRING8_LIST_FROM_C_STRS(
+    t->arena, "--verbose", "a.asm", "--out", "out.bin", "b.asm", "--help=me"
+  );
   CommandLineArgSpec spec[] = {
     COMMAND_LINE_SPEC_OPT("verbose", Flag),
     COMMAND_LINE_SPEC_OPT("out", SingleValue),
@@ -129,21 +100,14 @@ TEST_DEF(command_line_flag_option_positional, t) {
   EXPECT_EQ_STRING8(t, help_opt, STRING8_LIT("me"));
 
   String8List got_vals = cmd_line.inputs;
-  String8List exp_vals = { 0 };
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("a.asm"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("b.asm"));
+  String8List exp_vals = STRING8_LIST_FROM_C_STRS(t->arena, "a.asm", "b.asm");
 
   EXPECT_EQ_STRING8_LIST(t, got_vals, exp_vals);
 }
 
 TEST_DEF(command_line_input_arg_separator, t) {
-  String8List args = { 0 };
-  string8_list_push(t->arena, &args, STRING8_LIT("--verbose"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--out=foo"));
-  string8_list_push(t->arena, &args, STRING8_LIT("-v"));
-  string8_list_push(t->arena, &args, STRING8_LIT("file.asm"));
-
+  String8List args
+    = STRING8_LIST_FROM_C_STRS(t->arena, "--verbose", "--", "--out=foo", "-v", "file.asm");
   CommandLineArgSpec spec[] = {
     COMMAND_LINE_SPEC_OPT("verbose", Flag),
   };
@@ -160,21 +124,14 @@ TEST_DEF(command_line_input_arg_separator, t) {
   EXPECT_TRUE(t, verbose_opt.count == 0);
 
   String8List got_vals = cmd_line.inputs;
-  String8List exp_vals = { 0 };
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("--out=foo"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("-v"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("file.asm"));
+  String8List exp_vals = STRING8_LIST_FROM_C_STRS(t->arena, "--out=foo", "-v", "file.asm");
 
   EXPECT_EQ_STRING8_LIST(t, got_vals, exp_vals);
 }
 
 TEST_DEF(command_line_unknown_args, t) {
-  String8List args = { 0 };
-  string8_list_push(t->arena, &args, STRING8_LIT("--tyop"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--out"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--list=,,,"));
-  string8_list_push(t->arena, &args, STRING8_LIT("--verbose"));
-
+  String8List args
+    = STRING8_LIST_FROM_C_STRS(t->arena, "--tyop", "--out", "--list=,,,", "--verbose");
   CommandLineArgSpec spec[] = {
     COMMAND_LINE_SPEC_OPT("verbose", Flag),
     COMMAND_LINE_SPEC_OPT("typo", Flag),
@@ -194,10 +151,7 @@ TEST_DEF(command_line_unknown_args, t) {
   EXPECT_TRUE(t, command_line_has_option(&cmd_line, STRING8_LIT("verbose")));
 
   String8List got_vals = cmd_line.ignored;
-  String8List exp_vals = { 0 };
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("--tyop"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("--out"));
-  string8_list_push(t->arena, &exp_vals, STRING8_LIT("--list=,,,"));
+  String8List exp_vals = STRING8_LIST_FROM_C_STRS(t->arena, "--tyop", "--out", "--list=,,,");
 
   EXPECT_EQ_STRING8_LIST(t, got_vals, exp_vals);
 }
