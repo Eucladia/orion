@@ -19,13 +19,13 @@ TEST_DEF(command_line_option_basic_parsing, t) {
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
   EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
-  String8 foo_opt = command_line_option_string(&cmd_line, STRING8_LIT("foo"));
+  String8 foo_opt = command_line_option_string8(&cmd_line, STRING8_LIT("foo"));
 
   EXPECT_TRUE(t, foo_opt.count > 0);
   // The value should be the most recent input
   EXPECT_EQ_STRING8(t, foo_opt, STRING8_LIT("f"));
 
-  String8List got_vals = command_line_option_string_list(&cmd_line, STRING8_LIT("foo"));
+  String8List got_vals = command_line_option_string8_list(&cmd_line, STRING8_LIT("foo"));
   String8List exp_vals = { 0 };
   string8_list_push(t->arena, &exp_vals, STRING8_LIT("a"));
   string8_list_push(t->arena, &exp_vals, STRING8_LIT("b"));
@@ -54,12 +54,12 @@ TEST_DEF(command_line_option_value_parsing, t) {
     EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
     EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
-    String8 out_opt = command_line_option_string(&cmd_line, STRING8_LIT("out"));
+    String8 out_opt = command_line_option_string8(&cmd_line, STRING8_LIT("out"));
 
     EXPECT_TRUE(t, out_opt.count > 0);
     EXPECT_EQ_STRING8(t, out_opt, STRING8_LIT("a.bin,b.bin"));
 
-    String8List got_vals = command_line_option_string_list(&cmd_line, STRING8_LIT("out"));
+    String8List got_vals = command_line_option_string8_list(&cmd_line, STRING8_LIT("out"));
     String8List exp_vals = { 0 };
     string8_list_push(t->arena, &exp_vals, STRING8_LIT("a.bin,b.bin"));
 
@@ -82,12 +82,12 @@ TEST_DEF(command_line_option_value_parsing, t) {
     EXPECT_TRUE(t, cmd_line.inputs.node_count == 0);
     EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
-    String8 out_opt = command_line_option_string(&cmd_line, STRING8_LIT("out"));
+    String8 out_opt = command_line_option_string8(&cmd_line, STRING8_LIT("out"));
 
     EXPECT_TRUE(t, out_opt.count > 0);
     EXPECT_EQ_STRING8(t, out_opt, STRING8_LIT("c.bin"));
 
-    String8List got_vals = command_line_option_string_list(&cmd_line, STRING8_LIT("out"));
+    String8List got_vals = command_line_option_string8_list(&cmd_line, STRING8_LIT("out"));
     String8List exp_vals = { 0 };
     string8_list_push(t->arena, &exp_vals, STRING8_LIT("a.bin"));
     string8_list_push(t->arena, &exp_vals, STRING8_LIT("b.bin"));
@@ -118,9 +118,9 @@ TEST_DEF(command_line_flag_option_positional, t) {
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 2);
   EXPECT_TRUE(t, cmd_line.parsed_options_count == 3);
 
-  String8 verbose_opt = command_line_option_string(&cmd_line, STRING8_LIT("verbose"));
-  String8 out_opt     = command_line_option_string(&cmd_line, STRING8_LIT("out"));
-  String8 help_opt    = command_line_option_string(&cmd_line, STRING8_LIT("help"));
+  String8 verbose_opt = command_line_option_string8(&cmd_line, STRING8_LIT("verbose"));
+  String8 out_opt     = command_line_option_string8(&cmd_line, STRING8_LIT("out"));
+  String8 help_opt    = command_line_option_string8(&cmd_line, STRING8_LIT("help"));
 
   // Verbose should exist, but be an empty string since it's a flag
   EXPECT_TRUE(t, command_line_has_option(&cmd_line, STRING8_LIT("verbose")));
@@ -154,7 +154,7 @@ TEST_DEF(command_line_input_arg_separator, t) {
   EXPECT_TRUE(t, cmd_line.inputs.node_count == 3);
   EXPECT_TRUE(t, cmd_line.parsed_options_count == 1);
 
-  String8 verbose_opt = command_line_option_string(&cmd_line, STRING8_LIT("verbose"));
+  String8 verbose_opt = command_line_option_string8(&cmd_line, STRING8_LIT("verbose"));
 
   EXPECT_TRUE(t, command_line_has_option(&cmd_line, STRING8_LIT("verbose")));
   EXPECT_TRUE(t, verbose_opt.count == 0);

@@ -63,7 +63,7 @@ INTERNAL void program_entry_point(String8List args) {
   }
 
   // ----- Test runner
-  String8List ignore   = command_line_option_string_list(&cmd_line, STRING8_LIT("exclude"));
+  String8List ignore   = command_line_option_string8_list(&cmd_line, STRING8_LIT("exclude"));
   TestContext test_ctx = { .arena = arena };
 
   usize total_checks_count  = 0;

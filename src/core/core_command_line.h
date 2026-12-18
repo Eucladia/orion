@@ -45,8 +45,8 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
   Arena *arena, String8List args, CommandLineArgSpec *args_spec, usize args_spec_count
 );
 
-INTERNAL String8 command_line_option_string(CommandLine *cmd_line, String8 option);
-INTERNAL String8List command_line_option_string_list(CommandLine *cmd_line, String8 option);
+INTERNAL String8 command_line_option_string8(CommandLine *cmd_line, String8 option);
+INTERNAL String8List command_line_option_string8_list(CommandLine *cmd_line, String8 option);
 INTERNAL b32 command_line_has_option(CommandLine *cmd_line, String8 option);
 INTERNAL CommandLineArg *command_line_find_arg(CommandLine *cmd_line, String8 option);
 

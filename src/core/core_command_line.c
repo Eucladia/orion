@@ -127,7 +127,7 @@ INTERNAL CommandLine command_line_parse_from_string8_list(
   return cmd_line;
 }
 
-INTERNAL String8 command_line_option_string(CommandLine *cmd_line, String8 option) {
+INTERNAL String8 command_line_option_string8(CommandLine *cmd_line, String8 option) {
   String8 res         = { 0 };
   CommandLineArg *arg = command_line_find_arg(cmd_line, option);
 
@@ -138,7 +138,7 @@ INTERNAL String8 command_line_option_string(CommandLine *cmd_line, String8 optio
   return res;
 }
 
-INTERNAL String8List command_line_option_string_list(CommandLine *cmd_line, String8 option) {
+INTERNAL String8List command_line_option_string8_list(CommandLine *cmd_line, String8 option) {
   String8List res     = { 0 };
   CommandLineArg *arg = command_line_find_arg(cmd_line, option);
 
