@@ -89,16 +89,18 @@ if $WRITE_COMPDB; then
     printf '\n]\n'
   } > compile_commands.json
 
-  printf "[BUILD][LSP]: Wrote compile_commands.json file.\n\n"
+  printf "[BUILD][LSP]: Wrote compile_commands.json file.\n" >&2
 fi
 
 # ----- Output and run
 mkdir -p "$BUILD_DIR"
 
-TIMEFORMAT=$'\n'"[BUILD]$SAN_TAG[$BUILD_MODE][$TARGET_NAME]: Compiled in %3Rs."$'\n'
+TIMEFORMAT="[BUILD]$SAN_TAG[$BUILD_MODE][$TARGET_NAME]: Build compiled in %3Rs."$'\n'
 time  "$CC" "${CC_COMMON[@]}" "${FLAGS[@]}" -o "$OUTPUT_PATH" "$SOURCE"
 
 if $RUN; then
+  printf "%s\n\n" "------------------------------ RUN ------------------------------" >&2
+
   if [ "${#PROGRAM_ARGS[@]}" -gt 0 ]; then
     ./"$OUTPUT_PATH" "${PROGRAM_ARGS[@]}"
   else
