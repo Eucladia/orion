@@ -45,9 +45,12 @@ INTERNAL void expect_true_impl(TestContext *t, b32 got, String8 expr_str, usize 
 INTERNAL void expect_eq_usize_impl(TestContext *t, usize got, usize expected, usize failed_at);
 INTERNAL void
 expect_eq_string8_impl(TestContext *t, String8 got, String8 expected, usize failed_at);
+INTERNAL void
+expect_eq_string8_list_impl(TestContext *t, String8List got, String8List expected, usize failed_at);
 
 #define EXPECT_TRUE(t, expr)           expect_true_impl(t, (expr), STRING8_LIT(#expr), __LINE__)
-#define EXPECT_EQ_STRING8(t, got, exp) expect_eq_string8_impl(t, (got), (exp), __LINE__)
 #define EXPECT_EQ_USIZE(t, got, exp)   expect_eq_usize_impl(t, (got), (exp), __LINE__)
+#define EXPECT_EQ_STRING8(t, got, exp) expect_eq_string8_impl(t, (got), (exp), __LINE__)
+#define EXPECT_EQ_STRING8_LIST(t, got, exp) expect_eq_string8_list_impl(t, (got), (exp), __LINE__)
 
 #endif

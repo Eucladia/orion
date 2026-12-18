@@ -15,9 +15,11 @@ DIAGNOSTIC_POP()
 // ----- Tests
 #include "tests/lexer_tests.h"
 #include "tests/lexer_tests.c"
+#include "tests/command_line_tests.c"
 
 GLOBAL TestSuite ALL_TESTS[] = {
   TEST_SUITE("lexer", LEXER_TESTS),
+  TEST_SUITE("command_line", COMMAND_LINE_TESTS),
 };
 
 GLOBAL CommandLineArgSpec CLI_ARGS_SPEC[] = {

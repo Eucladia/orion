@@ -54,3 +54,43 @@ expect_eq_string8_impl(TestContext *t, String8 got, String8 expected, usize fail
     );
   }
 }
+
+INTERNAL void expect_eq_string8_list_impl(
+  TestContext *t, String8List got, String8List expected, usize failed_at
+) {
+  t->checks_count++;
+
+  b32 failed = got.node_count != expected.node_count;
+
+  if (!failed) {
+    String8Node *got_node = got.first;
+    String8Node *exp_node = expected.first;
+
+    while (got_node && exp_node) {
+      if (!string8_equal(got_node->string, exp_node->string)) {
+        failed = 1;
+        break;
+      }
+
+      got_node = got_node->next;
+      exp_node = exp_node->next;
+    }
+
+    // In case of mismatched node_count vs nodes
+    if (got_node || exp_node) {
+      failed = 1;
+    }
+  }
+
+  if (failed) {
+    String8 got_string = string8_list_join(t->arena, &got, STRING8_LIT(" -> "));
+    String8 exp_string = string8_list_join(t->arena, &expected, STRING8_LIT(" -> "));
+
+    test_failf(
+      t, failed_at, "Expected string list of `%.*s`, got string list of `%.*s`.",
+      STRING8_FORMAT_UNPACK(exp_string), STRING8_FORMAT_UNPACK(got_string)
+    );
+  } else {
+    t->checks_passed++;
+  }
+}
