@@ -814,7 +814,7 @@ INTERNAL void lexer_expect_diagnostics_impl(
     String8 got_source_str           = string8_substring(source, got_diag->span);
     String8 exp_source_str           = string8_substring(source, exp_diag.span);
 
-    if (!(got_diag->span.min <= got_diag->span.max && got_diag->span.max <= source.count)) {
+    if (got_diag->span.min > got_diag->span.max || got_diag->span.max > source.count) {
       test_failf(
         t, failed_at, "diagnostics[%zu]: Invalid span [%zu, %zu) for source [%zu, %zu).", i,
         got_diag->span.min, got_diag->span.max, (usize)0, source.count
